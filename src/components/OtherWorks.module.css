@@ -22,7 +22,6 @@
   display: flex;
   gap: var(--space-5);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   padding: var(--space-2) var(--space-1);
   margin: 0;
   list-style: none;
@@ -44,7 +43,6 @@
 .item {
   flex: 0 0 auto;
   width: 240px;
-  scroll-snap-align: start;
 }
 
 .card {

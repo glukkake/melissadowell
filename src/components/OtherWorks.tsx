@@ -6,38 +6,24 @@ import Image from "next/image";
 import { otherWorks } from "@/lib/projects";
 import styles from "./OtherWorks.module.css";
 
-// A single-row, scroll-snapping strip of earlier + personal projects, seated on a
-// white tray with flanking arrows and pagination dots. Card links are
-// keyboard-focusable (focus scrolls them into view); arrows loop past the ends.
+// A single-row strip of earlier + personal projects on a white tray, with
+// flanking arrows and pagination dots. Several cards are visible at once, so the
+// dots track how far along the scroll you are (progress) rather than mapping to
+// one card each — that way the indicator moves evenly from first to last instead
+// of jumping over the final cards, which can never sit at the left edge. Card
+// links stay keyboard-focusable (focus scrolls them into view); arrows and dot
+// clicks loop past the ends.
 export function OtherWorks() {
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const n = otherWorks.length;
 
-  const items = (track: HTMLUListElement) =>
-    Array.from(track.querySelectorAll<HTMLLIElement>(":scope > li"));
-
-  // Active = the card nearest the left edge; snaps to the last dot at the end.
+  // Active dot = scroll progress (0…1) mapped across the n dots.
   const measure = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
-    const lis = items(track);
-    if (!lis.length) return;
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
-      setActive(n - 1);
-      return;
-    }
-    const left = track.getBoundingClientRect().left;
-    let best = 0;
-    let bestDist = Infinity;
-    lis.forEach((li, i) => {
-      const d = Math.abs(li.getBoundingClientRect().left - left);
-      if (d < bestDist) {
-        bestDist = d;
-        best = i;
-      }
-    });
-    setActive(best);
+    const max = track.scrollWidth - track.clientWidth;
+    setActive(max <= 0 ? 0 : Math.round((track.scrollLeft / max) * (n - 1)));
   }, [n]);
 
   useEffect(() => {
@@ -56,31 +42,25 @@ export function OtherWorks() {
     });
   };
 
-  const scrollToIndex = (i: number) => {
+  // Scroll so dot `i` becomes active: to its share of the scrollable width.
+  const scrollToDot = (i: number) => {
     const track = trackRef.current;
     if (!track) return;
-    const li = items(track)[i];
-    if (!li) return;
-    const delta =
-      li.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    const padLeft = parseFloat(getComputedStyle(track).paddingLeft || "0");
+    const max = track.scrollWidth - track.clientWidth;
+    if (max <= 0) return;
+    const clamped = Math.min(Math.max(i, 0), n - 1);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.scrollTo({
-      left: track.scrollLeft + delta - padLeft,
+      left: (clamped / (n - 1 || 1)) * max,
       behavior: reduce ? "auto" : "smooth",
     });
   };
 
   const go = (dir: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const atEnd =
-      track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    const atStart = track.scrollLeft <= 4;
-    if (dir === 1 && atEnd) return scrollToIndex(0); // loop to start
-    if (dir === -1 && atStart) return scrollToIndex(n - 1); // loop to end
-    const base = atEnd ? n - 1 : active;
-    scrollToIndex(Math.min(Math.max(base + dir, 0), n - 1));
+    let i = active + dir;
+    if (i < 0) i = n - 1; // loop to end
+    if (i > n - 1) i = 0; // loop to start
+    scrollToDot(i);
   };
 
   return (
@@ -146,7 +126,7 @@ export function OtherWorks() {
             className={`${styles.dot} ${i === active ? styles.dotActive : ""}`}
             aria-label={`Go to ${p.name}`}
             aria-current={i === active ? "true" : undefined}
-            onClick={() => scrollToIndex(i)}
+            onClick={() => scrollToDot(i)}
           />
         ))}
       </div>
