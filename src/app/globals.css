@@ -350,6 +350,20 @@ button {
   height: auto;
 }
 
+/* A figure that breaks out wider than the 68ch reading column — for a dense
+   diagram (e.g. a journey map) that needs more room than body text. The prose
+   column is left-aligned in a wider centered article, so this extends to the
+   right, capped so it never overflows the viewport. */
+.prose figure.wide {
+  width: min(900px, calc(100vw - 2 * var(--container-pad, 24px)));
+  max-width: none;
+  margin: var(--space-5) 0;
+}
+
+.prose figure.wide img {
+  width: 100%;
+}
+
 /* =========================================================================
    Anaglyph 3D focus-in — a load-only flourish on big titles. The red/cyan
    split converges and fades to nothing, so at rest the text is clean.

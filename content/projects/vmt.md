@@ -16,7 +16,23 @@ Our project aimed to answer: **How might we help food-justice organizations bett
 
 ## My role
 
-I was one of the two designers, but worked as a UX generalist across both research and design. Our team set the path of research together and ran a range of methods to understand the problem space. I also led building the identity and wireframes in Figma.
+I was one of two designers on a four-person team — two researchers, two designers — and worked as a UX generalist across research and design. The toolkit was built collaboratively: we set the research direction, ran the studies, and shaped its structure, categories, and copy together. Within that shared work I led the visual identity and the wireframes in Figma, helped drive the information architecture and writing, and designed and laid out our 64-page process book.
+
+## The toolkit
+
+The result is a free website of resources plus downloadable, editable templates, built for the volunteer *manager* — the person who prepares each tool for the volunteers they oversee. It's organized into three categories that track a volunteer's time at an organization:
+
+- **Getting Started** — the high-level structures for training and managing volunteers: Orientation Best Practices, Feedback Methods, and a Volunteer Communication Guide.
+- **Teaching Values** — resources for instilling an organization's values day to day: Reflection Tools, Visual Tools, and On-the-job Scripts.
+- **Building Community** — ways to strengthen connections: Community Events and a Peer Volunteer System.
+
+Every resource reads like a short guide, and each template is hosted so a manager can save an editable copy to their own drive and adapt it to their organization.
+
+The structure was earned, not assumed. Validation testing reshaped it: we removed category tags ("Reflect," "Connect") that testers didn't understand, renamed "Build Your Foundation" to the plainer "Getting Started," pulled every resource onto one glanceable page instead of scattered downloads, swapped PDF-only files for editable Google Docs, and reframed each page from *why a resource matters* to *how to implement it* — the question managers actually brought.
+
+## Identity
+
+The toolkit had to feel welcoming to a manager juggling hundreds of volunteers — never clinical or preachy. I built the identity around a food-justice theme of growth: a deep forest green (#01411C) with a warm amber accent (#D18D28), a leaf mark, and a dark-to-emerald gradient that charts a volunteer's progress through each stage. The type pairs Oswald — a condensed, all-caps sans — for structure and labels with a readable serif for the resource writing. The encouraging, plain-language tone came straight from a research principle: meet people where they are, so no one feels judged.
 
 ## Process
 
@@ -28,7 +44,10 @@ Because conversations about values can be sensitive, we included volunteers dire
 
 ![Client-facing volunteers in the in-person co-design workshop](/projects/vmt/codesign.jpg)
 
-![The dual journey map charting the volunteer and volunteer-manager experience](/projects/vmt/journey-map.png)
+<figure class="wide">
+  <img src="/projects/vmt/journey-map.png" alt="A mirrored dual journey map — the volunteer across the top and the volunteer manager across the bottom, over four shared stages, with a central touchpoints lane">
+  <figcaption>A mirrored dual journey map: the volunteer (top) and volunteer manager (bottom) across four shared stages — Pre-boarding, Onboarding, On-the-job, Moving on — with a central touchpoints lane. Each of the eight tools is <em>prepared</em> by the manager and <em>used</em> by the volunteer, rarely at the same time.</figcaption>
+</figure>
 
 ## Outcome
 

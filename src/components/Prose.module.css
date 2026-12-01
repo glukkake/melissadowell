@@ -4,6 +4,14 @@
 
 /* Native modal dialog: the image viewer. */
 .dialog {
+  /* A modal <dialog> centers itself via the UA default `margin: auto`, but
+     globals.css has a universal `* { margin: 0 }` reset that kills it — which
+     left the image pinned to the top-left. Restore centering explicitly. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
   padding: 0;
   border: none;
   background: transparent;
