@@ -1,5 +1,5 @@
 ---
-live: "https://www.volunteermanagementtoolkit.com"
+live: "https://volunteermanagement.wixsite.com/toolkit"
 ---
 
 ![The Volunteer Management Toolkit website](/projects/vmt/laptop.png)
@@ -32,7 +32,7 @@ Because conversations about values can be sensitive, we included volunteers dire
 
 ## Outcome
 
-The future-state journey map inspired the resources in the finished toolkit — a set of tools a volunteer manager implements throughout a volunteer's time at an organization, adaptable to each organization's needs and capacity. We validated a mid-fidelity prototype in five evaluative sessions with volunteer managers, who found it innovative and useful, then folded their feedback into the final website. It's published at [volunteermanagementtoolkit.com](https://www.volunteermanagementtoolkit.com) and was delivered to the organizations who worked with us on it.
+The future-state journey map inspired the resources in the finished toolkit — a set of tools a volunteer manager implements throughout a volunteer's time at an organization, adaptable to each organization's needs and capacity. We validated a mid-fidelity prototype in five evaluative sessions with volunteer managers, who found it innovative and useful, then folded their feedback into the final website. It's [published online](https://volunteermanagement.wixsite.com/toolkit) and was delivered to the organizations who worked with us on it.
 
 ![The Manager Tools view of the built toolkit](/projects/vmt/vmt-v1.png)
 
