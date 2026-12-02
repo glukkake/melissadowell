@@ -15,6 +15,16 @@ const RESUME_PDF = "/melissa-dowell-resume.pdf";
 
 export default async function ResumePage() {
   const doc = await renderMarkdownFile(contentPath("resume.md"));
+  // Each role heading is followed by a plain "*dates*" line in the Markdown, so
+  // the file reads correctly in any Markdown viewer. Here we fold that date line
+  // up into the <h3> as a .dates span, which resume.module.css lays out inline on
+  // the right. The .role span wraps the company + title for the same layout.
+  const html = doc
+    ? doc.html.replace(
+        /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*><em>([\s\S]*?)<\/em><\/p>/g,
+        '<h3><span class="role">$1</span><span class="dates">$2</span></h3>'
+      )
+    : null;
   const hasPdf = fs.existsSync(path.join(process.cwd(), "public", RESUME_PDF));
 
   return (
@@ -38,9 +48,9 @@ export default async function ResumePage() {
         )}
       </header>
 
-      {doc ? (
+      {html ? (
         // Content is the site owner's own trusted Markdown.
-        <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
         <div className={styles.placeholder}>
           <p>

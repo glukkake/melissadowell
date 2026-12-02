@@ -58,3 +58,43 @@
   flex-direction: column;
   gap: var(--space-2);
 }
+
+/* Experience role headers: company first (bold, slightly larger), title in a
+   lighter weight, dates right-aligned on the same line. Scoped to the résumé via
+   .wrap so case-study h3 section headings keep their default weight. */
+.wrap :global(.prose h3) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.wrap :global(.prose h3 .role) {
+  min-width: 0;
+}
+
+.wrap :global(.prose h3 strong) {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wrap :global(.prose h3 .dates) {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* On narrow screens, stack the date under the role, left-aligned. */
+@media (max-width: 640px) {
+  .wrap :global(.prose h3) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}
