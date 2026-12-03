@@ -38,11 +38,42 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
-  transition: opacity var(--transition);
+  transition: text-underline-offset var(--transition);
 }
 
-a.email:hover {
-  opacity: 0.8;
+a.email:hover,
+a.email:focus-visible {
+  text-underline-offset: 6px;
+}
+
+/* Hover "defocuses" each letter into the site's red/cyan anaglyph in turn: a
+   translucent cyan ghost slides out to pair with the red glyph, rippling left
+   to right (--i is the per-character index). Echoes the hero's 3D focus-in. */
+.emailChar {
+  transition: text-shadow var(--transition);
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+a.email:hover .emailChar,
+a.email:focus-visible .emailChar {
+  text-shadow: 0.1em 0 0 var(--ghost-cyan);
+}
+
+.emailArrow {
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+a.email:hover .emailArrow,
+a.email:focus-visible .emailArrow {
+  transform: translate(2px, -2px);
+}
+
+/* No letter-by-letter ripple when motion is reduced — the ghost just appears. */
+@media (prefers-reduced-motion: reduce) {
+  .emailChar {
+    transition-delay: 0s;
+  }
 }
 
 .socials {
@@ -56,20 +87,28 @@ a.email:hover {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
+  border-radius: 0;
   background: var(--text);
   color: var(--bg);
   font-size: var(--text-sm);
   font-weight: 600;
-  transition: background var(--transition), color var(--transition),
-    box-shadow var(--transition), transform var(--transition);
+  transition: box-shadow var(--transition), transform var(--transition);
 }
 
-.social:hover {
-  background: var(--accent-strong);
-  color: var(--accent-contrast);
-  box-shadow: -4px 0 0 var(--anaglyph-red);
-  transform: translateY(-1px);
+/* Single colour at rest; an anaglyph offset slides out on hover/focus.
+   LinkedIn flares red, GitHub flares cyan, so the pair reads as the split. */
+.social:hover,
+.social:focus-visible {
+  box-shadow: 5px 5px 0 var(--anaglyph-red);
+}
+
+.socialCyan:hover,
+.socialCyan:focus-visible {
+  box-shadow: 5px 5px 0 var(--accent-strong);
+}
+
+.social:active {
+  transform: translateY(1px);
 }
 
 .copyright {

@@ -111,19 +111,22 @@
   display: inline-flex;
   align-items: center;
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
+  border-radius: 0;
   background: var(--text);
   color: var(--bg);
   font-size: var(--text-sm);
   font-weight: 600;
-  transition: background var(--transition), color var(--transition),
-    box-shadow var(--transition);
+  transition: box-shadow var(--transition), transform var(--transition);
 }
 
-.live:hover {
-  background: var(--accent-strong);
-  color: var(--accent-contrast);
-  box-shadow: -4px 0 0 var(--anaglyph-red);
+/* Single colour at rest; the red anaglyph offset slides out on hover/focus */
+.live:hover,
+.live:focus-visible {
+  box-shadow: 5px 5px 0 var(--anaglyph-red);
+}
+
+.live:active {
+  transform: translateY(1px);
 }
 
 .status {

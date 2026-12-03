@@ -26,11 +26,22 @@
   --anaglyph-red: #f31616;
   --anaglyph-cyan: #50d7ef;
   --focus: #1f7f8f;
+  /* Red fill for the name block — darkened from --danger so white label text
+     clears WCAG AA (≈5.7:1) at UI sizes; brand red stays for text/accents. */
+  --fill-red-bg: #cc1212;
+  --fill-red-fg: #ffffff;
+  /* Dot-grid canvas texture, tuned per mode so it stays a whisper. */
+  --dot: rgba(22, 31, 35, 0.1);
+  /* Translucent deep cyan for the footer email's anaglyph hover ghost —
+     darker than --anaglyph-cyan so the red address stays legible under it. */
+  --ghost-cyan: rgba(26, 109, 122, 0.62);
   color-scheme: light;
 
   /* Typography */
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-bricolage), var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display-italic: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-display-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -93,6 +104,10 @@
     --anaglyph-red: #ff5050;
     --anaglyph-cyan: #92d9e6;
     --focus: #92d9e6;
+    --fill-red-bg: #ff5050;
+    --fill-red-fg: #020f15;
+    --dot: rgba(245, 242, 233, 0.06);
+    --ghost-cyan: rgba(63, 176, 199, 0.62);
     color-scheme: dark;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -117,6 +132,10 @@
   --anaglyph-red: #ff5050;
   --anaglyph-cyan: #92d9e6;
   --focus: #92d9e6;
+  --fill-red-bg: #ff5050;
+  --fill-red-fg: #020f15;
+  --dot: rgba(245, 242, 233, 0.06);
+  --ghost-cyan: rgba(63, 176, 199, 0.62);
   color-scheme: dark;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -142,7 +161,12 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Printed-paper dot grid across the page canvas. Fixed so sections scroll
+     over a continuous field rather than each repeating their own. */
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.4px);
+  background-size: 14px 14px;
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-base);

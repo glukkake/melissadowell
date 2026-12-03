@@ -30,19 +30,22 @@
   display: inline-flex;
   align-items: center;
   padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-full);
-  background: var(--text);
-  color: var(--bg);
-  font-size: var(--text-base);
-  font-weight: 600;
-  transition: background var(--transition), color var(--transition),
-    box-shadow var(--transition);
-}
-
-.download:hover {
+  border-radius: 0;
   background: var(--accent-strong);
   color: var(--accent-contrast);
-  box-shadow: -4px 0 0 var(--anaglyph-red);
+  font-size: var(--text-base);
+  font-weight: 600;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+/* Primary (cyan) action; the red anaglyph offset slides out on hover/focus */
+.download:hover,
+.download:focus-visible {
+  box-shadow: 5px 5px 0 var(--anaglyph-red);
+}
+
+.download:active {
+  transform: translateY(1px);
 }
 
 .placeholder {

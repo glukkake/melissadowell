@@ -24,6 +24,8 @@ export function Footer() {
             user={CONTACT.emailUser}
             domain={CONTACT.emailDomain}
             className={styles.email}
+            charClassName={styles.emailChar}
+            arrowClassName={styles.emailArrow}
           />
         </div>
 
@@ -38,7 +40,7 @@ export function Footer() {
             <span>LinkedIn</span>
           </a>
           <a
-            className={styles.social}
+            className={`${styles.social} ${styles.socialCyan}`}
             href={CONTACT.github}
             target="_blank"
             rel="noopener noreferrer"

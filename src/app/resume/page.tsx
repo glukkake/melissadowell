@@ -42,7 +42,7 @@ export default async function ResumePage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Download PDF ↗
+              Download PDF ↓
             </a>
           </div>
         )}

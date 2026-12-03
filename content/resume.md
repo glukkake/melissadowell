@@ -1,4 +1,4 @@
-*Infrastructure & Design Systems · New Orleans, LA · Open to remote roles*
+*Information Architecture & Design Systems · New Orleans, LA · Open to remote roles*
 
 ## Summary
 

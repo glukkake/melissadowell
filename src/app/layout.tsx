@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Outfit, Lato } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Outfit,
+  Lato,
+  Bricolage_Grotesque,
+  Playfair_Display,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeScript } from "@/components/ThemeScript";
 import { SkipLink } from "@/components/SkipLink";
@@ -35,6 +43,31 @@ const lato = Lato({
   display: "swap",
 });
 
+// The hero's mixed-type system. next/font self-hosts each at build time, so
+// visitors never hit a third-party font host (privacy: no Google Fonts CDN).
+// Bricolage Grotesque is the new body + UI face; Playfair (italic 900) and
+// Instrument Serif carry two of the three headline lines.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  weight: ["900"],
+  style: ["italic"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const siteUrl = "https://melissadowell.com";
 
 export const metadata: Metadata = {
@@ -65,7 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${lato.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${lato.variable} ${bricolage.variable} ${playfair.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body>

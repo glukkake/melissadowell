@@ -13,13 +13,17 @@ export function Hero() {
 
   // Replay the anaglyph focus-in each time the home route is shown — the App
   // Router can keep this page cached, so relying on mount alone isn't enough.
+  // The split now lives on each headline line, so restart every line's
+  // animation (the em-based offset scales to each line's own size).
   useEffect(() => {
     if (reduce) return;
     const el = titleRef.current;
     if (!el) return;
-    el.style.animation = "none";
-    void el.offsetWidth; // reflow to restart the CSS animation
-    el.style.animation = "";
+    el.querySelectorAll<HTMLElement>("span").forEach((line) => {
+      line.style.animation = "none";
+      void line.offsetWidth; // reflow to restart the CSS animation
+      line.style.animation = "";
+    });
   }, [pathname, reduce]);
 
   // Same starting state on server and client (useReducedMotion is only known in the
@@ -40,8 +44,10 @@ export function Hero() {
       <motion.p className={`${styles.name} reveal`} {...rise(0)}>
         Melissa Dowell
       </motion.p>
-      <motion.h1 ref={titleRef} id="hero-title" className={`${styles.title} reveal anaglyph`} {...rise(0.08)}>
-        Artist turned designer for complex technical systems.
+      <motion.h1 ref={titleRef} id="hero-title" className={`${styles.title} reveal`} {...rise(0.08)}>
+        <span className={`${styles.line1} anaglyph`}>Artist turned</span>
+        <span className={`${styles.line2} anaglyph`}>designer</span>
+        <span className={`${styles.line3} anaglyph`}>for complex technical systems</span>
       </motion.h1>
       <motion.p className={`${styles.lede} reveal`} {...rise(0.16)}>
         I dig into an industry and the people who work in it, I prototype in code, and I care
@@ -49,15 +55,15 @@ export function Hero() {
         reworking a platform people already rely on.
       </motion.p>
       <motion.div className={`${styles.chips} reveal`} {...rise(0.24)}>
-        <a href="#work" className={styles.chip}>
+        <a href="#work" className={`${styles.chip} ${styles.chipPrimary} ${styles.chipFlareRed}`}>
           <BriefcaseIcon />
           Work
         </a>
-        <a href="#contact" className={styles.chip}>
+        <a href="#contact" className={`${styles.chip} ${styles.chipSecondary} ${styles.chipFlareCyan}`}>
           <MailIcon />
           Contact
         </a>
-        <Link href="/resume" className={styles.chip}>
+        <Link href="/resume" className={`${styles.chip} ${styles.chipSecondary} ${styles.chipFlareRed}`}>
           Résumé
           <span className={styles.chipArrow} aria-hidden="true">
             ↗
