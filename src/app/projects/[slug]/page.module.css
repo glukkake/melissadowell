@@ -4,6 +4,13 @@
   padding: var(--space-7) var(--container-pad) 0;
 }
 
+/* Opt-in full-width body: the Markdown content (text + images) fills the article
+   width to line up with the full-width header and the design-system exhibit,
+   instead of sitting in the default 68ch reading column. */
+.fullWidthBody :global(.prose) {
+  max-width: none;
+}
+
 .back {
   display: inline-block;
   color: var(--text-muted);

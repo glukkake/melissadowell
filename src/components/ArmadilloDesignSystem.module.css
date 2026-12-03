@@ -1,0 +1,144 @@
+/* Armadillo-specific pieces layered on top of the shared exhibit chrome in
+   DesignSystemShowcase.module.css (frame, panel, kicker, title, swatches,
+   type rows, etc.). Tokens inherit from .panel's --st-* custom properties. */
+
+/* 4-up palette grid (the shared .ramp is 3-up). */
+.paletteGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.groupGap {
+  margin-top: var(--space-4);
+}
+
+/* Type scale rendered at Armadillo's real weights (Outfit display / Lato text),
+   sizes capped so the scale reads without blowing out the panel. */
+.h1 {
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.h2 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.h5 {
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+.h6 {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.body {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--st-muted);
+}
+.caption {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Pill-shaped form inputs with uppercase labels (Armadillo's Forms spec). */
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--st-ink);
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  padding: 11px 18px;
+  border: 1px solid #c7c7c7;
+  border-radius: 999px;
+  font-size: 1rem;
+  color: var(--st-ink);
+  background: #fff;
+}
+
+.placeholder {
+  color: #9a9a9a;
+}
+
+.inputFocus {
+  border-color: #0080a3;
+  box-shadow: 0 0 0 1px #0080a3;
+}
+
+.inputDisabled {
+  background: #f1f1f1;
+  color: #9a9a9a;
+  border-color: #e3e3e3;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: 0.78rem;
+  color: var(--st-muted);
+}
+
+/* Links — default and hover/active (Lato, underlined). */
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.link {
+  color: var(--st-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.linkHover {
+  color: #0080a3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .paletteGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+}

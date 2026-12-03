@@ -1,6 +1,9 @@
 import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { BackLink } from "@/components/BackLink";
 import { Prose } from "@/components/Prose";
+import { Highlights, type Highlight } from "@/components/Highlights";
+import { DesignSystemShowcase } from "@/components/DesignSystemShowcase";
+import { ArmadilloDesignSystem } from "@/components/ArmadilloDesignSystem";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { allProjects, projects } from "@/lib/projects";
@@ -40,6 +43,35 @@ export default async function ProjectPage({ params }: Params) {
       typeof (l as { label?: unknown }).label === "string" &&
       typeof (l as { url?: unknown }).url === "string"
   );
+  // Optional at-a-glance summary boxes: highlights: [{ title, body }]
+  const highlightsTitle =
+    typeof doc?.data.highlightsTitle === "string"
+      ? doc.data.highlightsTitle
+      : undefined;
+  const highlights = (
+    Array.isArray(doc?.data.highlights) ? doc.data.highlights : []
+  ).filter(
+    (h): h is Highlight =>
+      !!h &&
+      typeof h === "object" &&
+      typeof (h as { title?: unknown }).title === "string" &&
+      typeof (h as { body?: unknown }).body === "string"
+  );
+  // A case study can drop the design-system exhibit mid-body by placing a
+  // <!--design-system--> marker in its Markdown; we split the rendered HTML
+  // on it and render the component between the two halves.
+  // A case study can embed a live design-system exhibit at a <!--design-system-->
+  // marker in its Markdown; the `designSystem` frontmatter value picks which one.
+  const DS_MARKER = "<!--design-system-->";
+  const dsParts =
+    doc && doc.html.includes(DS_MARKER) ? doc.html.split(DS_MARKER) : null;
+  const dsName =
+    typeof doc?.data.designSystem === "string" ? doc.data.designSystem : null;
+  const Exhibit =
+    dsName === "armadillo" ? ArmadilloDesignSystem : DesignSystemShowcase;
+  // Opt a case study into a full-width body (text + images fill the article
+  // width, matching the header and exhibit) instead of the reading column.
+  const fullWidth = doc?.data.fullWidth === true;
 
   const inMain = projects.some((p) => p.slug === slug);
   const back = inMain
@@ -47,7 +79,9 @@ export default async function ProjectPage({ params }: Params) {
     : { href: "/#other-works", label: "Other works" };
 
   return (
-    <article className={styles.wrap}>
+    <article
+      className={`${styles.wrap}${fullWidth ? ` ${styles.fullWidthBody}` : ""}`}
+    >
       <BackLink href={back.href} label={back.label} />
 
       <header className={styles.header}>
@@ -94,8 +128,20 @@ export default async function ProjectPage({ params }: Params) {
         )}
       </header>
 
+      {highlights.length > 0 && (
+        <Highlights title={highlightsTitle} items={highlights} />
+      )}
+
       {doc ? (
-        <Prose html={doc.html} />
+        dsParts ? (
+          <>
+            <Prose html={dsParts[0]} />
+            <Exhibit />
+            <Prose html={dsParts.slice(1).join(DS_MARKER)} />
+          </>
+        ) : (
+          <Prose html={doc.html} />
+        )
       ) : (
         <div className={styles.body}>
           <section aria-labelledby="overview-heading">
