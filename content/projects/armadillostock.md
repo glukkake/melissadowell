@@ -38,8 +38,8 @@ That premise creates a design problem most stock sites don't have. Because Armad
 **Roadmapping, collaboratively.** Because everyone volunteers in scattered hours, I map the work into quarterly goals of one or two workflows at a time, so it stays manageable, the most necessary pieces get built first, and the more complicated workflows get the time to be prototyped together as a team.
 
 <figure>
-  <img src="/projects/armadillostock/handoff-board.png" alt="The Figma handoff board: every public and internal page — home, about, artist and buyer profiles, artwork, explore, account creation, login, and error pages — laid out across four breakpoints (SM, MD, L, XL) and grouped into Sprint 1 and Sprint 2 'Ready for Handoff' sections.">
-  <figcaption>Two sprints of the handoff board — every public and internal page speced across four breakpoints and grouped into shippable chunks the volunteer team can build one at a time.</figcaption>
+  <img src="/projects/armadillostock/handoff-board.png" alt="The Figma handoff board: every public and internal page - home, about, artist and buyer profiles, artwork, explore, account creation, login, and error pages - laid out across four breakpoints (SM, MD, L, XL) and grouped into Sprint 1 and Sprint 2 'Ready for Handoff' sections.">
+  <figcaption>Two sprints of the handoff board: every public and internal page speced across four breakpoints and grouped into shippable chunks the volunteer team can build one at a time.</figcaption>
 </figure>
 
 ## What's live vs. in build
@@ -50,4 +50,4 @@ That premise creates a design problem most stock sites don't have. Because Armad
 
 **To come:** an internal contract library, plain-language help for the legal terms, and paid accounts.
 
-I own the information architecture, the page layouts, and the Figma component system the volunteer dev team builds against. The pre-launch site is live and gathering an early-adopter community while we build the platform itself, one workflow at a time, around a single test: can two people who have never licensed anything do it themselves, fairly, with no platform taking a cut in the middle?
+The pre-launch site is live and gathering an early-adopter community while we build the platform itself, one workflow at a time, around a single test: can two people who have never licensed anything do it themselves, fairly, with no platform taking a cut in the middle?
