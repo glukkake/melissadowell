@@ -2,10 +2,74 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "portfolio-dev",
+      "name": "engulf",
+      "runtimeExecutable": "/Users/kiwi/engulfburn-redesign/node_modules/.bin/astro",
+      "runtimeArgs": [
+        "dev",
+        "--root",
+        "/Users/kiwi/engulfburn-redesign",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "thirsty",
+      "runtimeExecutable": "/Users/kiwi/Code/thirsty/node_modules/.bin/expo",
+      "runtimeArgs": [
+        "start",
+        "/Users/kiwi/Code/thirsty",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "portfolio",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3000"
+      ],
       "port": 3000
+    },
+    {
+      "name": "whoeatsyourdead",
+      "runtimeExecutable": "/Users/kiwi/Code/whoeatsyourdead/web/node_modules/.bin/vite",
+      "runtimeArgs": [
+        "/Users/kiwi/Code/whoeatsyourdead/web",
+        "--port",
+        "5179",
+        "--strictPort"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "whoeatsyourdead-prod",
+      "runtimeExecutable": "/Users/kiwi/Code/whoeatsyourdead/web/node_modules/.bin/vite",
+      "runtimeArgs": [
+        "preview",
+        "/Users/kiwi/Code/whoeatsyourdead/web",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "spooky-demo",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "/private/tmp/claude-501/-Users-kiwi-glukkake-2-0/9ec69a65-e11b-417b-ba87-d1fb99832818/scratchpad/demo"
+      ],
+      "port": 8765
     }
   ]
 }
