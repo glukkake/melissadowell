@@ -48,3 +48,6 @@ next-env.d.ts
 /Melissa_Dowell_Resume*.docx.bak
 /Melissa_Dowell_Resume*.pdf
 /Melissa_Dowell_Resume*.html
+
+# local dev-server config — machine-specific, auto-fills with other projects' absolute paths
+/.claude/launch.json
