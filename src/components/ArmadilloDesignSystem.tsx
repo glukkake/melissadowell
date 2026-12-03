@@ -97,10 +97,10 @@ const TYPE_SCALE: { sample: string; meta: string; cls: string }[] = [
   { sample: "CAPTION / LABEL", meta: "Lato · 14 · Bold", cls: a.caption },
 ];
 
-const BUTTONS: { bg: string; fg: string }[] = [
-  { bg: "#00BBE6", fg: "#000000" },
-  { bg: "#F9968C", fg: "#000000" },
-  { bg: "#9E9E9E", fg: "#000000" },
+const BUTTONS: { bg: string; fg: string; label: string }[] = [
+  { bg: "#00BBE6", fg: "#000000", label: "Primary" },
+  { bg: "#F9968C", fg: "#000000", label: "Secondary" },
+  { bg: "#9E9E9E", fg: "#000000", label: "Tertiary" },
 ];
 
 export function ArmadilloDesignSystem() {
@@ -113,17 +113,20 @@ export function ArmadilloDesignSystem() {
             A look inside the system
           </h2>
           <p className={styles.lead}>
-            Grown from the founder&apos;s logo into a coded, living styleguide
-            the volunteer dev team builds against. Every colour ships with an
-            AA-compliant text pairing, the scale runs on two typefaces — Outfit
-            for display, Lato for text — and the components carry the
-            accessibility rules in: inputs never render below 16px, so mobile
-            browsers don&apos;t zoom on focus.
+            Grown from the founder&apos;s logo into a coded, living styleguide.
+            Every colour ships with an AA-compliant text pairing, the scale runs
+            on two typefaces (Outfit for display, Lato for text), and the
+            components carry the accessibility rules in: inputs never render
+            below 16px, so mobile browsers don&apos;t zoom on focus.
           </p>
         </header>
 
         {/* ---- Colour & contrast ---- */}
         <h3 className={styles.sub}>Colour &amp; contrast</h3>
+        <p className={styles.note}>
+          Each swatch lists its WCAG contrast ratio against its text colour. AA
+          needs 4.5:1 for body text, 3:1 for large text.
+        </p>
         <p className={styles.groupName}>Brand</p>
         <Swatches items={BRAND} />
         <p className={`${styles.groupName} ${a.groupGap}`}>Neutrals</p>
@@ -146,13 +149,13 @@ export function ArmadilloDesignSystem() {
         <div className={styles.compBlock}>
           <p className={styles.compLabel}>Buttons</p>
           <div className={styles.row}>
-            {BUTTONS.map((b, i) => (
+            {BUTTONS.map((b) => (
               <span
-                key={i}
+                key={b.label}
                 className={styles.btn}
                 style={{ background: b.bg, color: b.fg }}
               >
-                BUTTON
+                {b.label}
               </span>
             ))}
             <span className={a.link}>Text button</span>
@@ -195,6 +198,10 @@ export function ArmadilloDesignSystem() {
           </div>
         </div>
       </div>
+      <p className={styles.frameNote}>
+        Armadillo&apos;s system is light-theme by design, so the exhibit is shown
+        on its native white canvas.
+      </p>
     </section>
   );
 }

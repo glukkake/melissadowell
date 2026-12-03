@@ -4,11 +4,21 @@
   padding: var(--space-7) var(--container-pad) 0;
 }
 
-/* Opt-in full-width body: the Markdown content (text + images) fills the article
-   width to line up with the full-width header and the design-system exhibit,
-   instead of sitting in the default 68ch reading column. */
+/* Opt-in full-width body: images, figures and the compare grid fill the article
+   width to line up with the full-width header and the design-system exhibit, but
+   running text is held to a comfortable measure so long paragraphs stay readable
+   at the wide article size (a full 1000px line runs ~125ch and fatigues the eye). */
 .fullWidthBody :global(.prose) {
   max-width: none;
+}
+
+/* Cap text-bearing children only. `:not(:has(img))` keeps standalone-image
+   paragraphs (Markdown `![]()` renders as `<p><img>`) full-width; <figure> and
+   the compare grid aren't listed, so they stay full-width too. */
+.fullWidthBody
+  :global(.prose)
+  > :where(p:not(:has(img)), ul, ol, h2, h3, h4, h5, blockquote) {
+  max-width: 68ch;
 }
 
 .back {

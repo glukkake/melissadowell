@@ -1,5 +1,21 @@
 .zoomable {
   cursor: zoom-in;
+  transition: transform 200ms ease;
+}
+
+/* A small lift on hover signals the image is interactive (click to zoom) without
+   adding a resting border/shadow, so transparent PNGs still read as transparent. */
+.zoomable:hover {
+  transform: scale(1.012);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoomable {
+    transition: none;
+  }
+  .zoomable:hover {
+    transform: none;
+  }
 }
 
 /* Native modal dialog: the image viewer. */

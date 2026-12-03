@@ -18,8 +18,24 @@
   margin-top: var(--space-4);
 }
 
-/* Type scale rendered at Armadillo's real weights (Outfit display / Lato text),
-   sizes capped so the scale reads without blowing out the panel. */
+/* Type scale rendered in Armadillo's real typefaces (Outfit display / Lato text),
+   self-hosted via next/font; sizes capped so the scale reads without blowing out
+   the panel. The labels name these faces, so the samples must render in them, not
+   in a system fallback. */
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.body,
+.caption {
+  font-family: var(--font-lato), system-ui, sans-serif;
+}
+
 .h1 {
   font-size: 2.1rem;
   font-weight: 400;
@@ -73,7 +89,7 @@
 }
 
 .fieldLabel {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -91,8 +107,10 @@
   background: #fff;
 }
 
+/* Placeholder passes AA (4.5:1 on white) - the exhibit preaches accessibility,
+   so its own form sample should meet it. (Disabled text below is WCAG-exempt.) */
 .placeholder {
-  color: #9a9a9a;
+  color: #767676;
 }
 
 .inputFocus {

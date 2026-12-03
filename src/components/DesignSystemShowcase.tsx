@@ -130,7 +130,7 @@ export function DesignSystemShowcase() {
             A look inside the system
           </h2>
           <p className={styles.lead}>
-            A curated slice of the library the React migration built against —
+            A curated slice of the library the React migration built against,
             rebuilt here from the component spec with its real tokens. Every
             colour ships with a locked foreground: black on the Main and Light
             steps, white on Dark, so contrast is a property of the token, not a
@@ -140,6 +140,10 @@ export function DesignSystemShowcase() {
 
         {/* ---- Colour & contrast ---- */}
         <h3 className={styles.sub}>Colour &amp; contrast</h3>
+        <p className={styles.note}>
+          Each swatch lists its WCAG contrast ratio against its locked
+          foreground. AA needs 4.5:1 for body text, 3:1 for large text.
+        </p>
         <div className={styles.colorGroups}>
           {COLOR_GROUPS.map((group) => (
             <div key={group.label} className={styles.group}>
@@ -275,6 +279,10 @@ export function DesignSystemShowcase() {
           <div className={styles.successMsg}>This is an example of a success message.</div>
         </div>
       </div>
+      <p className={styles.frameNote}>
+        The Songtrust system is light-theme by design, so the exhibit is shown on
+        its native white canvas.
+      </p>
     </section>
   );
 }

@@ -6,6 +6,35 @@
   margin: var(--space-6) 0 var(--space-7);
 }
 
+/* In dark mode the white panel would glare against the dark page, so cushion it
+   in a matted surround (portfolio tokens, which flip with the theme) and pair it
+   with the note below — together they read as "a light-theme artifact shown on
+   its native canvas," not a theme bug. Matches the app's dual dark-mode signal. */
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .frame {
+    padding: var(--space-5);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius-lg) + 6px);
+  }
+}
+
+:global(:root[data-theme="dark"]) .frame {
+  padding: var(--space-5);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) + 6px);
+}
+
+/* Caption below the panel, in the portfolio's own tokens (not the scoped
+   Songtrust/Armadillo system tokens). */
+.frameNote {
+  margin: var(--space-3) 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .panel {
   /* Songtrust tokens, scoped */
   --st-ink: #000000;
@@ -55,12 +84,21 @@
 }
 
 .sub {
-  margin: var(--space-6) 0 var(--space-3);
+  margin: var(--space-5) 0 var(--space-3);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--st-divider);
   font-size: 1.05rem;
   font-weight: 800;
   color: var(--st-ink);
+}
+
+/* One-line gloss under a section heading (e.g. explaining the contrast notation). */
+.note {
+  margin: 0 0 var(--space-3);
+  max-width: 60ch;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--st-muted);
 }
 
 /* ---- Colour & contrast ---- */
@@ -99,13 +137,12 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 10px 8px;
-  min-height: 92px;
+  min-height: 80px;
 }
 
 .swVariant {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  opacity: 0.9;
 }
 
 .swSample {
@@ -120,17 +157,17 @@
   flex-direction: column;
 }
 
+/* Meta renders at full foreground strength (no opacity) and >=12px: this is the
+   exhibit's contrast proof, so it must itself pass the AA bar it reports. */
 .swHex {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
-  opacity: 0.92;
 }
 
 .swRatio {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
 }
 
 /* ---- Foundations (neutrals) ---- */
@@ -185,7 +222,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: 10px 0;
+  padding: 7px 0;
   border-bottom: 1px solid var(--st-divider);
 }
 
@@ -195,7 +232,7 @@
 
 .typeRole {
   flex: none;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--st-muted);
@@ -237,7 +274,7 @@
 
 /* ---- Components ---- */
 .compBlock {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
 }
 
 .compLabel {
@@ -338,7 +375,7 @@
 }
 
 .placeholder {
-  color: #8a8a8a;
+  color: #767676;
 }
 
 .inputFocus {
