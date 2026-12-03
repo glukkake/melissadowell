@@ -4,7 +4,7 @@ repo: "https://github.com/melisdowell"
 
 ## Context
 
-Turngate was a seed-stage cybersecurity startup. I was the founding designer, starting from zero working on pre-product with the owners and CTO, following through the initial launch, a number of pivots, and to the wind down in 2026. I was the only designer on an 8-12 person team, for three years. My scope spanned the visual language, design system and component library, user and industry research, and front-end contributions.
+Turngate was a seed-stage cybersecurity startup. I was the founding designer and the only designer on an 8–12 person team for three years: from pre-product with the founders and CTO, through launch, several pivots, and the company's wind-down in 2026. My scope spanned the visual language, the design system and component library, user and industry research, and front-end contributions.
 
 ## The problem
 
@@ -14,24 +14,34 @@ Turngate's bet was that investigation shouldn't require that expertise. The whol
 
 ## What I did
 
-Three years of work has a wide scope. Here's some highlights:
+Three years covers a lot of ground. A few highlights:
 
-- **Built the design language from scratch.** After picking fonts and colors, we started using Material UI as a base to get started. This gave the devs a library to begin with, while I could focus on custom components.
+- **Grounded it in research.** During ideation I ran generative research with security practitioners to define the core problems in log investigation and incident response, then usability-tested new workflows at each major milestone against how practitioners actually work.
 
-- **The Heat Map as our focal point.** When discussing the best initial visualization for the ingestion and display of individual logs by actors, data sources, and locations, we decided to create a heat map across a variable time series. We utilized dots of variable sizes and colors to give a multimodal feel that kept accessibility in mind; limited colors to avoid falling into ranges that users with visual disabilities might have difficulties seeing; limited sizes to make it easier to differentiate that one dot is larger or smaller than the next. The color range eventually expanded to allow users to understand if the small dot was on the lower range of its encompassed data points, or on the higher end and about to jump sizes. This change was important as we started importing logs and saw the scope of fitting 1000s of events into a single time period that fit on the screen.
+- **Built the design language from scratch.** Once I'd set the type and color foundations, we built on Material UI as a base. That gave the devs a library to start from while I focused on the custom components.
 
-- **Designed the whole dang thing.** Workflows included an integration wizard for a wide scope of integrations for identity, productivity and AI cloud applications, alerting and alert details, user and role management for each tenant, data visualizations into the health of each data source, and eventually AI monitoring. As we began to include AI into our tech stack itself, I researched and piloted with the dev team MCP connections between Figma, our repository and our AI agent to shorten design-to-code handoffs, and was even able to personally ship a handful of merged pull requests into the React codebase.
+- **The heat map, our focal point.** To ingest and display thousands of individual logs by actor, data source, and location, I landed on a heat map across a variable time series. I used dots of variable size and color for a multimodal read that kept accessibility front of mind: a limited color range that avoids combinations users with color-vision deficiencies struggle to tell apart, and limited sizes so it's easy to see that one dot is bigger or smaller than the next. The range later expanded so users could tell whether a small dot sat at the low end of its data points or was near the top and about to jump a size. That mattered once real logs came in and I saw the scale: fitting thousands of events into a single on-screen time period.
+
+- **Designed the end-to-end platform.** I designed the full set of workflows: an integration wizard spanning identity, productivity, and AI cloud apps; alerting and alert detail; per-tenant user and role management; data-source health visualizations; and, later, AI monitoring. As we brought AI into our own stack, I researched and piloted MCP connections between Figma, our repo, and our AI agent to shorten the design-to-code handoff, and shipped a handful of merged pull requests into the React codebase myself.
 
 <figure>
   <video src="/projects/turngate/how-it-works-1.mp4" poster="/projects/turngate/how-it-works-1-poster.jpg" autoplay muted loop playsinline controls></video>
-  <figcaption>The heat map in action — narrowing an investigation to a single actor and data source.</figcaption>
+  <figcaption>The heat map in action: narrowing an investigation to a single actor and data source.</figcaption>
 </figure>
 
-## The final touches
+## Expanding into AI-agent observability
 
-In the last year, the product expanded into AI-agent observability. The goal was to allow our users to monitor what autonomous agents were actually doing: session duration, token use, cost, and the full prompt and tool-call history with protections to hide sensitive data from roles that did not require that level of permissions. It's the same problem as the audit log work - making opaque activity legible and understandable - but with a focus on robot actors tied alongside the human actors.
+In Turngate's last year, I led the product's expansion into AI-agent observability. The goal: let users see what autonomous agents were actually doing, from session duration, token use, and cost to the full prompt and tool-call history, with protections that hid sensitive data from roles that didn't need that access. It's the same problem as the audit-log work, making opaque activity legible, but with robot actors sitting alongside the human ones.
 
 <figure>
   <video src="/projects/turngate/how-it-works-2.mp4" poster="/projects/turngate/how-it-works-2-poster.jpg" autoplay muted loop playsinline controls></video>
   <figcaption>Reading activity across identities, data sources, and a time range at a glance.</figcaption>
 </figure>
+
+## Impact
+
+- Owned product design end to end as the founding and only designer, from first concept with the founders through launch and three years of iteration and pivots.
+- Built and maintained a 189-component React design system that engineering built directly against.
+- Shipped the core investigation experience and scaled its heat map to render thousands of audit events in a single, legible view.
+- Led the platform's move into AI-agent observability, giving teams a way to monitor autonomous agents alongside the humans they act for.
+- Stood up a Figma-to-repo MCP pipeline and shipped merged pull requests into the React codebase myself, shortening the design-to-code handoff.
