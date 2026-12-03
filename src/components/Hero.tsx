@@ -46,7 +46,7 @@ export function Hero() {
       </motion.p>
       <motion.h1 ref={titleRef} id="hero-title" className={`${styles.title} reveal`} {...rise(0.08)}>
         <span className={`${styles.line1} anaglyph`}>Artist turned</span>
-        <span className={`${styles.line2} anaglyph`}>designer</span>
+        <span className={`${styles.line2} anaglyph`}>product designer</span>
         <span className={`${styles.line3} anaglyph`}>for complex technical systems</span>
       </motion.h1>
       <motion.p className={`${styles.lede} reveal`} {...rise(0.16)}>

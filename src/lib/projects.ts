@@ -26,6 +26,7 @@ export const projects: Project[] = [
     summary:
       "Founding designer at a seed-stage security startup. I owned product design from pre-product through launch, built the visual language with a 189-component React design system, and the platform's expansion into AI-agent observability.",
     tags: ["Design system", "0→1", "AI observability"],
+    thumb: "/projects/turngate/how-it-works-1-poster.jpg",
   },
   {
     slug: "songtrust",
@@ -36,6 +37,8 @@ export const projects: Project[] = [
     summary:
       "Led the company's new design system creation during its migration to React. Redesigned the dense registration flow songwriters complete to collect mechanical royalties through UX research methodologies.",
     tags: ["Complex forms", "Design system", "Research"],
+    thumb: "/projects/songtrust/song-new.png",
+    thumbPos: "top",
   },
   {
     slug: "onetech",
@@ -46,6 +49,7 @@ export const projects: Project[] = [
     summary:
       "Sole UX designer for a mobile-first IoT platform, before pivoting to an Edge AI platform embedding machine learning on industrial machinery. Focused on real-time data visualizations and alert management.",
     tags: ["Data visualization", "IoT & edge AI", "Dashboards"],
+    thumb: "/projects/onetech/dashboard.png",
   },
   {
     slug: "armadillostock",
@@ -56,6 +60,8 @@ export const projects: Project[] = [
     summary:
       "A community-run image platform where illustrators can license work directly to buyers. I own the information architecture, page layouts and Figma component system.",
     tags: ["Information architecture", "Design system", "Accessibility"],
+    thumb: "/projects/armadillostock/marketing-site.jpg",
+    thumbPos: "top",
   },
 ];
 
@@ -94,7 +100,8 @@ export const otherWorks: Project[] = [
     years: "2022",
     summary:
       "A six-month graduate capstone helping food-justice nonprofits prepare client-facing volunteers to embody organizational values, from generative research through a shipped, delivered toolkit.",
-    thumb: "/other-works/vmt.png",
+    thumb: "/projects/vmt/vmt-v1.png",
+    thumbPos: "top",
   },
   {
     slug: "soundsustainability",
@@ -134,7 +141,8 @@ export const otherWorks: Project[] = [
     years: "2010–2011",
     summary:
       "Led design and front-end for a CMS hub connecting 100+ Dr. Sketchy's branches worldwide (profiles, a shared blog, events, and ticketing), launched in two months against a tight deadline.",
-    thumb: "/other-works/dr-sketchys.png",
+    thumb: "/projects/sketchys/old-site.png",
+    thumbPos: "top",
   },
 ];
 
