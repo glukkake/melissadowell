@@ -42,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     slug: "onetech",
-    name: "From IoT to Edge AI",
+    name: "Making machine data readable",
     company: "ONE Tech",
     role: "UX Designer",
     years: "2018–2021",
