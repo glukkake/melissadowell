@@ -4,7 +4,7 @@ links:
     url: "https://www.youtube.com/watch?v=Mb70OkJlSVY"
 ---
 
-![A ONE Tech data-visualization dashboard on the C2M platform](/projects/onetech/dashboard.png)
+![A ONE Tech data-visualization dashboard on the C2M platform](/projects/onetech/iot-monitoring-dashboard.png)
 
 > 📺 Dashboards I designed appear in MicroAI's product tutorial, around the [**9:20** mark](https://www.youtube.com/watch?v=Mb70OkJlSVY).
 
