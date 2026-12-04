@@ -42,6 +42,7 @@ next-env.d.ts
 
 # working drafts — not deployed; may contain PII (e.g. phone number)
 /content/drafts/
+/ONE-TECH-PAGE-DRAFT.md
 
 # résumé source docs + generated application PDFs at repo root — contain phone PII, never deploy
 /Melissa_Dowell_Resume*.docx
