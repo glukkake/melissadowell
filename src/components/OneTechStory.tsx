@@ -47,11 +47,11 @@ const MOBILE = [
     alt: "The same ring mid-training with a red progress arc, status AI in Training.",
   },
   {
-    src: "security-ring-active.png",
+    src: "security-ring-active-v7.png",
     alt: "The ring glowing green, status AI is Active, now monitoring the device.",
   },
   {
-    src: "security-detections.png",
+    src: "security-detections-v7.png",
     alt: "The Report tab: a 90% security score gauge above a list of flagged issues, each tagged as network, device or application level.",
   },
 ];
