@@ -141,7 +141,7 @@ export const otherWorks: Project[] = [
     years: "2010–2011",
     summary:
       "Led design and front-end for a CMS hub connecting 100+ Dr. Sketchy's branches worldwide (profiles, a shared blog, events, and ticketing), launched in two months against a tight deadline.",
-    thumb: "/projects/sketchys/old-site.png",
+    thumb: "/projects/sketchys/hub-heyday.png",
     thumbPos: "top",
   },
 ];
