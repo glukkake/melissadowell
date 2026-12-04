@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: "songtrust",
     name: "Redesigning royalty registration",
-    company: "Songtrust · Downtown Music Holdings",
+    company: "Songtrust",
     role: "Senior Product Designer",
     years: "2021–2023",
     summary:
@@ -43,13 +43,14 @@ export const projects: Project[] = [
   {
     slug: "onetech",
     name: "From IoT to Edge AI",
-    company: "ONE Tech (now MicroAI)",
+    company: "ONE Tech",
     role: "UX Designer",
     years: "2018–2021",
     summary:
       "Sole UX designer for a mobile-first IoT platform, before pivoting to an Edge AI platform embedding machine learning on industrial machinery. Focused on real-time data visualizations and alert management.",
     tags: ["Data visualization", "IoT & edge AI", "Dashboards"],
-    thumb: "/projects/onetech/dashboard.png",
+    thumb: "/projects/onetech/iot-monitoring-dashboard.png",
+    thumbPos: "top",
   },
   {
     slug: "armadillostock",
