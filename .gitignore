@@ -42,6 +42,7 @@ next-env.d.ts
 
 # working drafts — not deployed; may contain PII (e.g. phone number)
 /content/drafts/
+/ONE-TECH-PAGE-DRAFT.md
 
 # résumé source docs + generated application PDFs at repo root — contain phone PII, never deploy
 /Melissa_Dowell_Resume*.docx
@@ -51,3 +52,6 @@ next-env.d.ts
 
 # local dev-server config — machine-specific, auto-fills with other projects' absolute paths
 /.claude/launch.json
+
+# impeccable design-skill local cache/config — not part of the site
+/.impeccable/

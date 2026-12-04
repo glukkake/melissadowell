@@ -5,7 +5,10 @@
   margin: var(--space-6) 0 var(--space-7);
   padding: var(--space-5);
   background: var(--bg-subtle);
-  border-radius: var(--radius-lg);
+  /* Sharp-edged panel with a single accent bar across the top, matching the
+     bespoke ONE Tech "at a glance" treatment. */
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--anaglyph-red);
 }
 
 .heading {
@@ -13,7 +16,7 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0 0 var(--space-4);
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: 700;
   line-height: var(--leading-snug);
   color: var(--text);
@@ -21,7 +24,8 @@
 
 .icon {
   flex: none;
-  color: var(--accent);
+  /* Match the heading text rather than the red accent bar. */
+  color: var(--text);
 }
 
 .grid {
@@ -39,8 +43,8 @@
   gap: var(--space-2);
   padding: var(--space-4);
   background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-md);
+  /* Sharp, neutral-bordered boxes (the accent lives on the panel bar). */
+  border: 1px solid var(--border);
 }
 
 .cardTitle {
@@ -48,7 +52,8 @@
   font-size: var(--text-base);
   font-weight: 700;
   line-height: var(--leading-snug);
-  color: var(--text);
+  /* Cyan box headers against the red panel accent (theme-aware for contrast). */
+  color: var(--accent);
 }
 
 .cardBody {

@@ -1,0 +1,332 @@
+/* Bespoke ONE Tech / MicroAI page. Anaglyph-editorial language: sharp edges,
+   mono eyebrows, red/cyan accents, generous vertical rhythm. Contained to the
+   article width so it lines up with the rest of the site. */
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+/* ---- §0 Hero ---------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Only the headline is held to a short measure so it stacks into a strong
+   wrap; the lede gets a normal reading width. */
+.title {
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  max-width: 16ch;
+}
+
+.lede {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  max-width: 54ch;
+  line-height: var(--leading-normal);
+}
+
+/* ---- Sections --------------------------------------------------------- */
+/* Spacing is set per adjacency, not one flat gap, so the rhythm reads as
+   deliberate: a tight kicker/heading unit, medium lead-in copy, generous air
+   around figures, and a clear break for a new beat after one. */
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.section > * + * {
+  margin-top: var(--space-6);
+}
+
+/* kicker → heading: one label-and-title unit */
+.section > .heading {
+  margin-top: var(--space-2);
+}
+
+/* heading → lead-in copy */
+.section > .heading + .copy {
+  margin-top: var(--space-4);
+}
+
+/* a copy line sits close to the figure it introduces */
+.section > .copy + .figure {
+  margin-top: var(--space-5);
+}
+
+/* a new beat after a figure gets generous separation */
+.section > .figure + .copy {
+  margin-top: var(--space-7);
+}
+
+.section > .endCap {
+  margin-top: var(--space-7);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--anaglyph-cyan);
+  letter-spacing: 0.08em;
+}
+
+.heading {
+  font-size: var(--text-2xl);
+  max-width: 24ch;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 62ch;
+  font-size: var(--text-base);
+  color: var(--text);
+}
+
+.copy p {
+  text-wrap: pretty;
+}
+
+/* ---- Figures ---------------------------------------------------------- */
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+/* Sharp-edged image frame. A thin border separates dark app screens from the
+   page without introducing a radius that would fight the site language. */
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: 62ch;
+  line-height: var(--leading-snug);
+  /* A small red tick ties captions to the anaglyph accent. */
+  border-left: 2px solid var(--anaglyph-red);
+  padding-left: var(--space-3);
+}
+
+/* Showcase grid: smaller images sized to sit all in one row at full width,
+   then reflow to two-up and down to one as the viewport shrinks. Auto-fit with
+   a capped track width keeps it a gallery (no stretched hero images, no
+   horizontal scroll); justify-content centers whatever row is left over. */
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 190px));
+  justify-content: center;
+  gap: var(--space-6) var(--space-4);
+  align-items: start;
+}
+
+/* Tablet screens carry more detail, so give them a wider track. */
+.showcaseTablets {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 300px));
+}
+
+/* Wide landscape dashboards: a fixed two-up on desktop (they need width to
+   read), stacking to one on narrow screens rather than shrinking into an
+   unreadable row. */
+.showcaseWide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* ---- Video ------------------------------------------------------------ */
+.video {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #000;
+  border-radius: 0;
+}
+
+/* ---- At a glance ------------------------------------------------------ */
+/* A sharp-edged panel with one cyan accent bar, holding fully bordered boxes
+   (border + surface fill + padding) so each reads as a distinct card rather
+   than a loose block of text under a rule. */
+.glance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--anaglyph-red);
+}
+
+.glanceHeading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anaglyph-red);
+}
+
+.glanceGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.glanceCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.glanceCardTitle {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  /* Cyan box headers against the red panel accent (theme-aware token so they
+     stay legible on both the light and dark card surface). */
+  color: var(--accent);
+}
+
+.glanceCardBody {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+.glanceCardBody strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ---- End cap (CTA) ---------------------------------------------------- */
+/* The demo link, boxed so it reads as a deliberate close rather than a loose
+   button: context on the left, action on the right, red accent to bookend the
+   cyan at-a-glance panel up top. */
+.endCap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-5);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.endCapText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 48ch;
+}
+
+.endCapKicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anaglyph-red);
+}
+
+.endCapBody {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: var(--leading-snug);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0;
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.cta:hover,
+.cta:focus-visible {
+  box-shadow: 5px 5px 0 var(--anaglyph-red);
+}
+
+.cta:active {
+  transform: translateY(1px);
+}
+
+.cta {
+  flex: none;
+}
+
+/* ---- Responsive ------------------------------------------------------- */
+@media (max-width: 760px) {
+  .story {
+    gap: var(--space-7);
+  }
+
+  /* Two across on tablet and phone: a compact 2x2 rather than a shrinking row
+     or a single stacked column. */
+  .showcase,
+  .showcaseTablets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Wide dashboards are the exception: stack them one-up so they stay legible. */
+  .showcaseWide {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* At-a-glance boxes reflow 4 -> 2 -> 1 (keep the 520 rule after the 900 rule
+   so it wins at the narrowest widths). */
+@media (max-width: 900px) {
+  .glanceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .glanceGrid {
+    grid-template-columns: 1fr;
+  }
+}
