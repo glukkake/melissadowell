@@ -333,7 +333,8 @@ button {
 }
 
 .prose video {
-  border-radius: var(--radius-md);
+  /* Sharp edges, matching the site-wide anaglyph-editorial language. */
+  border-radius: 0;
 }
 
 .prose figcaption {

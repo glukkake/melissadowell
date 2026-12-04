@@ -51,3 +51,6 @@ next-env.d.ts
 
 # local dev-server config — machine-specific, auto-fills with other projects' absolute paths
 /.claude/launch.json
+
+# impeccable design-skill local cache/config — not part of the site
+/.impeccable/

@@ -1,5 +1,6 @@
 import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { BackLink } from "@/components/BackLink";
+import { OneTechStory } from "@/components/OneTechStory";
 import { Prose } from "@/components/Prose";
 import { Highlights, type Highlight } from "@/components/Highlights";
 import { DesignSystemShowcase } from "@/components/DesignSystemShowcase";
@@ -77,6 +78,18 @@ export default async function ProjectPage({ params }: Params) {
   const back = inMain
     ? { href: "/#work", label: "All work" }
     : { href: "/#other-works", label: "Other works" };
+
+  // ONE Tech / MicroAI gets a bespoke communication-design layout instead of
+  // the shared Markdown template.
+  if (slug === "onetech") {
+    return (
+      <article className={styles.wrap}>
+        <BackLink href={back.href} label={back.label} />
+        <OneTechStory />
+        <CaseStudyNav slug={slug} place="bottom" />
+      </article>
+    );
+  }
 
   return (
     <article
