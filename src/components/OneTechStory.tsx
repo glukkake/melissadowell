@@ -62,7 +62,7 @@ export function OneTechStory() {
       {/* §0 — Opening (text-only). */}
       <header className={styles.hero}>
         <p className={styles.eyebrow}>
-          UX Designer · ONE Tech (now MicroAI) · 2018&ndash;2021
+          UX Designer · ONE Tech · 2018&ndash;2021
         </p>
         <h1 className={`${styles.title} anaglyph`}>
           Making machine data readable.
