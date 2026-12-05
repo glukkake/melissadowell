@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import s from "./TurngateTables.module.css";
 
 /* ------------------------------------------------------------------ *
@@ -162,10 +162,10 @@ function Toggle({ on }: { on: boolean }) {
 /* ---- 01 Widget: read-only, now with a two-line date/timestamp column ---- */
 function WidgetMini() {
   const rows = [
-    { src: "Okta", events: "1,204", seen: "2m ago", date: "Dec 5, 2026", time: "14:02:18" },
-    { src: "Google Workspace", events: "980", seen: "5m ago", date: "Dec 5, 2026", time: "13:59:04" },
-    { src: "AWS", events: "412", seen: "11m ago", date: "Dec 5, 2026", time: "13:53:41" },
-    { src: "GitHub", events: "86", seen: "22m ago", date: "Dec 5, 2026", time: "13:42:10" },
+    { src: "Okta", events: "1,204", seen: "2m ago", date: "12/05/2026", time: "14:02:18 UTC" },
+    { src: "Google Workspace", events: "980", seen: "5m ago", date: "12/05/2026", time: "13:59:04 UTC" },
+    { src: "AWS", events: "412", seen: "11m ago", date: "12/05/2026", time: "13:53:41 UTC" },
+    { src: "GitHub", events: "86", seen: "22m ago", date: "12/05/2026", time: "13:42:10 UTC" },
   ];
   return (
     <div className={s.frameSm}>
@@ -383,7 +383,17 @@ type DetRow = {
 };
 
 function InteractiveMini() {
+  // Menus are closed by default; a click anywhere outside a menu dismisses it.
   const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    if (open === null) return;
+    const onDown = (e: Event) => {
+      const t = e.target as HTMLElement;
+      if (!t.closest(`.${s.kebabWrap}`)) setOpen(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
   const rows: DetRow[] = [
     {
       name: "Impossible travel",
@@ -581,18 +591,20 @@ export function TurngateTables() {
             <Mini />
           </div>
           <div className={s.spec}>
-            <p className={s.kicker}>
-              <span className={s.num}>{n}</span> {title}
-            </p>
-            <p className={s.purpose}>{purpose}</p>
+            <div className={s.specLead}>
+              <p className={s.kicker}>
+                <span className={s.num}>{n}</span> {title}
+              </p>
+              <p className={s.purpose}>{purpose}</p>
+              <p className={s.used}>
+                <span className={s.usedLabel}>Used in</span> {used}
+              </p>
+            </div>
             <ul className={s.rules}>
               {rules.map((r) => (
                 <li key={r}>{r}</li>
               ))}
             </ul>
-            <p className={s.used}>
-              <span className={s.usedLabel}>Used in</span> {used}
-            </p>
           </div>
         </article>
       ))}

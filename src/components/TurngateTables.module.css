@@ -11,11 +11,11 @@
   margin: var(--space-5, 2rem) 0;
 }
 
+/* Full-width stacked card: the table fills the card, its caption sits below. */
 .card {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
   padding: clamp(1.1rem, 2.5vw, 1.75rem);
   background: #ffffff;
   border: 1px solid #e4e5ea;
@@ -28,8 +28,16 @@
   min-width: 0;
 }
 
-/* ---- Spec side ---- */
+/* ---- Caption under the table: lead text left, rules right ---- */
 .spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-top: 1px solid #eceef2;
+}
+.specLead {
   min-width: 0;
 }
 
@@ -61,7 +69,7 @@
 
 .rules {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -89,7 +97,7 @@
 }
 
 .used {
-  margin: 0;
+  margin: 12px 0 0;
   font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: 0.82rem;
   color: #5b6472;
@@ -165,7 +173,7 @@
   font-weight: 500;
 }
 .stackSub {
-  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: 0.86em;
   color: #838a97;
 }
@@ -293,11 +301,16 @@ button.ctrlItem:hover .ctrlIcon {
 .actionsHead {
   width: 1px;
 }
+/* Logs column: view + copy icons side by side (never stacked) */
 .rowActions {
   white-space: nowrap;
 }
-.rowActions svg + svg {
-  margin-left: 7px;
+.rowActions .rowActionIcon {
+  display: inline-block;
+  vertical-align: middle;
+}
+.rowActions .rowActionIcon + .rowActionIcon {
+  margin-left: 8px;
 }
 .rowActionIcon {
   color: #7786a5;
@@ -521,10 +534,10 @@ button.ctrlItem:hover .ctrlIcon {
   white-space: nowrap;
 }
 
-/* ---- Responsive: stack sample over spec ---- */
+/* ---- Responsive: collapse the caption to one column ---- */
 @media (max-width: 720px) {
-  .card {
+  .spec {
     grid-template-columns: 1fr;
-    gap: 1.1rem;
+    gap: 0.75rem;
   }
 }
