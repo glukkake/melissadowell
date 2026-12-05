@@ -1,22 +1,94 @@
+"use client";
+
+import { useState } from "react";
 import s from "./TurngateTables.module.css";
 
 /* ------------------------------------------------------------------ *
  * The four table types, as a visual comparison for the Turngate case
- * study. Each card pairs a representative mini-rendering (built to the
- * real styling rules: Neutral 200 headers, zebra, 32/56px densities,
- * orange-pinned rows, link-styled list rows) with its purpose and the
- * rules that set it apart. Turngate's system is light-theme, so the
- * cards stay on a white canvas regardless of the page theme, matching
- * the design-system exhibit. All sample data is fabricated.
+ * study. Each card pairs a representative mini-rendering with its
+ * purpose and the rules that set it apart. The renderings are built to
+ * the real component library: the data table carries the real control
+ * bar (Search / Filters / Adjust view / Row Height / Download / Reset
+ * Layout, icons + underlined labels on a #F3F2F2 pill) with a working
+ * density toggle; the interactive table has two-line detections, source
+ * and severity tags, a status toggle, and a working actions menu. The
+ * event-type cells show +/-/i affordances on hover as interaction hints
+ * (they do nothing). Turngate's system is light-theme, so the cards stay
+ * on a white canvas regardless of page theme. All sample data is
+ * fabricated; icons are Font Awesome paths inlined (no icon CDN).
  * ------------------------------------------------------------------ */
 
+/* ---- Inlined icons (FA solid, viewBox 0 0 640 640) ---- */
+const ICON = {
+  search:
+    "M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z",
+  filter:
+    "M96 128C83.1 128 71.4 135.8 66.4 147.8C61.4 159.8 64.2 173.5 73.4 182.6L256 365.3L256 480C256 488.5 259.4 496.6 265.4 502.6L329.4 566.6C338.6 575.8 352.3 578.5 364.3 573.5C376.3 568.5 384 556.9 384 544L384 365.3L566.6 182.7C575.8 173.5 578.5 159.8 573.5 147.8C568.5 135.8 556.9 128 544 128L96 128z",
+  rows:
+    "M96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM224 160L224 288L480 288L480 160L224 160zM480 352L224 352L224 480L480 480L480 352z",
+  sliders:
+    "M96 128C78.3 128 64 142.3 64 160C64 177.7 78.3 192 96 192L182.7 192C195 220.3 223.2 240 256 240C288.8 240 317 220.3 329.3 192L544 192C561.7 192 576 177.7 576 160C576 142.3 561.7 128 544 128L329.3 128C317 99.7 288.8 80 256 80C223.2 80 195 99.7 182.7 128L96 128zM96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L342.7 352C355 380.3 383.2 400 416 400C448.8 400 477 380.3 489.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L489.3 288C477 259.7 448.8 240 416 240C383.2 240 355 259.7 342.7 288L96 288zM96 448C78.3 448 64 462.3 64 480C64 497.7 78.3 512 96 512L150.7 512C163 540.3 191.2 560 224 560C256.8 560 285 540.3 297.3 512L544 512C561.7 512 576 497.7 576 480C576 462.3 561.7 448 544 448L297.3 448C285 419.7 256.8 400 224 400C191.2 400 163 419.7 150.7 448L96 448z",
+  download:
+    "M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z",
+  caretUp:
+    "M300.3 199.2C312.9 188.9 331.4 189.7 343.1 201.4L471.1 329.4C480.3 338.6 483 352.3 478 364.3C473 376.3 461.4 384 448.5 384L192.5 384C179.6 384 167.9 376.2 162.9 364.2C157.9 352.2 160.7 338.5 169.9 329.4L297.9 201.4L300.3 199.2z",
+  caretDown:
+    "M300.3 440.8C312.9 451 331.4 450.3 343.1 438.6L471.1 310.6C480.3 301.4 483 287.7 478 275.7C473 263.7 461.4 256 448.5 256L192.5 256C179.6 256 167.9 263.8 162.9 275.8C157.9 287.8 160.7 301.5 169.9 310.6L297.9 438.6L300.3 440.8z",
+  rotateLeft:
+    "M320 128C263.2 128 212.1 152.7 176.9 192L224 192C241.7 192 256 206.3 256 224C256 241.7 241.7 256 224 256L96 256C78.3 256 64 241.7 64 224L64 96C64 78.3 78.3 64 96 64C113.7 64 128 78.3 128 96L128 150.7C174.9 97.6 243.5 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C233 576 156.1 532.6 109.9 466.3C99.8 451.8 103.3 431.9 117.8 421.7C132.3 411.5 152.2 415.1 162.4 429.6C197.2 479.4 254.8 511.9 320 511.9C426 511.9 512 425.9 512 319.9C512 213.9 426 128 320 128z",
+  kebab:
+    "M320 208C289.1 208 264 182.9 264 152C264 121.1 289.1 96 320 96C350.9 96 376 121.1 376 152C376 182.9 350.9 208 320 208zM320 432C350.9 432 376 457.1 376 488C376 518.9 350.9 544 320 544C289.1 544 264 518.9 264 488C264 457.1 289.1 432 320 432zM376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320z",
+  envelope:
+    "M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z",
+  plus:
+    "M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z",
+  minus:
+    "M96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320z",
+  info:
+    "M320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM288 224C288 206.3 302.3 192 320 192C337.7 192 352 206.3 352 224C352 241.7 337.7 256 320 256C302.3 256 288 241.7 288 224zM280 288L328 288C341.3 288 352 298.7 352 312L352 400L360 400C373.3 400 384 410.7 384 424C384 437.3 373.3 448 360 448L280 448C266.7 448 256 437.3 256 424C256 410.7 266.7 400 280 400L304 400L304 336L280 336C266.7 336 256 325.3 256 312C256 298.7 266.7 288 280 288z",
+  eye:
+    "M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z",
+  edit:
+    "M535.6 85.7C513.7 63.8 478.3 63.8 456.4 85.7L432 110.1L529.9 208L554.3 183.6C576.2 161.7 576.2 126.3 554.3 104.4L535.6 85.7zM236.4 305.7C230.3 311.8 225.6 319.3 222.9 327.6L193.3 416.4C190.4 425 192.7 434.5 199.1 441C205.5 447.5 215 449.7 223.7 446.8L312.5 417.2C320.7 414.5 328.2 409.8 334.4 403.7L496 241.9L398.1 144L236.4 305.7zM160 128C107 128 64 171 64 224L64 480C64 533 107 576 160 576L416 576C469 576 512 533 512 480L512 384C512 366.3 497.7 352 480 352C462.3 352 448 366.3 448 384L448 480C448 497.7 433.7 512 416 512L160 512C142.3 512 128 497.7 128 480L128 224C128 206.3 142.3 192 160 192L256 192C273.7 192 288 177.7 288 160C288 142.3 273.7 128 256 128L160 128z",
+  copy:
+    "M288 64C252.7 64 224 92.7 224 128L224 384C224 419.3 252.7 448 288 448L480 448C515.3 448 544 419.3 544 384L544 183.4C544 166 536.9 149.3 524.3 137.2L466.6 81.8C454.7 70.4 438.8 64 422.3 64L288 64zM160 192C124.7 192 96 220.7 96 256L96 512C96 547.3 124.7 576 160 576L352 576C387.3 576 416 547.3 416 512L416 496L352 496L352 512L160 512L160 256L176 256L176 192L160 192z",
+} as const;
+
+function Icon({
+  d,
+  size = 16,
+  className,
+}: {
+  d: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 640 640"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path fill="currentColor" d={d} />
+    </svg>
+  );
+}
+
+/* ---- Tag palettes (real library tokens) ---- */
 type TagStyle = { bg: string; fg: string };
-const SEV = {
-  severe: { bg: "#FBE1D6", fg: "#DC3602" },
+const SEV: Record<string, TagStyle> = {
+  critical: { bg: "#FBE1D6", fg: "#DC3602" },
   high: { bg: "#FCE9D7", fg: "#AA611E" },
   med: { bg: "#FBF3D1", fg: "#B0890B" },
   low: { bg: "#E8EDFD", fg: "#003FC0" },
-} as const;
+};
+const SRC: Record<string, TagStyle> = {
+  blue: { bg: "#E8EDFD", fg: "#1C49EA" },
+  purple: { bg: "#E7E7F4", fg: "#4A4C8C" },
+};
 
 function Tag({ style, children }: { style: TagStyle; children: React.ReactNode }) {
   return (
@@ -38,19 +110,14 @@ function Toggle({ on }: { on: boolean }) {
   );
 }
 
-function Kebab() {
-  return (
-    <span className={s.kebab} aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}
-
-/* ---- Mini renderings ---- */
-
+/* ---- 01 Widget: read-only, now with a two-line date/timestamp column ---- */
 function WidgetMini() {
+  const rows = [
+    { src: "Okta", events: "1,204", seen: "2m ago", date: "Dec 5, 2026", time: "14:02:18" },
+    { src: "Google Workspace", events: "980", seen: "5m ago", date: "Dec 5, 2026", time: "13:59:04" },
+    { src: "AWS", events: "412", seen: "11m ago", date: "Dec 5, 2026", time: "13:53:41" },
+    { src: "GitHub", events: "86", seen: "22m ago", date: "Dec 5, 2026", time: "13:42:10" },
+  ];
   return (
     <div className={s.frameSm}>
       <table className={`${s.mt} ${s.mtWidget}`}>
@@ -59,103 +126,183 @@ function WidgetMini() {
             <th>Source</th>
             <th>Events</th>
             <th>Last seen</th>
+            <th>Date</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Okta</td>
-            <td>1,204</td>
-            <td>2m ago</td>
-          </tr>
-          <tr>
-            <td>Google Workspace</td>
-            <td>980</td>
-            <td>5m ago</td>
-          </tr>
-          <tr>
-            <td>AWS</td>
-            <td>412</td>
-            <td>11m ago</td>
-          </tr>
-          <tr>
-            <td>GitHub</td>
-            <td>86</td>
-            <td>22m ago</td>
-          </tr>
+          {rows.map((r) => (
+            <tr key={r.src}>
+              <td>{r.src}</td>
+              <td>{r.events}</td>
+              <td>{r.seen}</td>
+              <td>
+                <span className={s.stack}>
+                  <span className={s.stackTop}>{r.date}</span>
+                  <span className={s.stackSub}>{r.time}</span>
+                </span>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
   );
 }
 
+/* ---- 02 Data: real controller + interactive density, flag location,
+   first action column, event-type hover hints ---- */
+const DENSITIES = ["compact", "comfortable", "spacious"] as const;
+type Density = (typeof DENSITIES)[number];
+const DENSITY_LABEL: Record<Density, string> = {
+  compact: "Compact",
+  comfortable: "Default",
+  spacious: "Spacious",
+};
+
+function CtrlItem({
+  d,
+  label,
+  trailing,
+  as = "span",
+  onClick,
+  title,
+}: {
+  d: string;
+  label: string;
+  trailing?: string;
+  as?: "span" | "button";
+  onClick?: () => void;
+  title?: string;
+}) {
+  const inner = (
+    <>
+      <span className={s.ctrlIcon}>
+        <Icon d={d} size={15} />
+        {trailing && <Icon d={trailing} size={11} className={s.ctrlCaret} />}
+      </span>
+      <span className={s.ctrlLabel}>{label}</span>
+    </>
+  );
+  if (as === "button") {
+    return (
+      <button type="button" className={s.ctrlItem} onClick={onClick} title={title}>
+        {inner}
+      </button>
+    );
+  }
+  return <span className={s.ctrlItem}>{inner}</span>;
+}
+
 function DataMini() {
+  const [density, setDensity] = useState<Density>("comfortable");
+  const cycle = () =>
+    setDensity((d) => DENSITIES[(DENSITIES.indexOf(d) + 1) % DENSITIES.length]);
+
+  const rows = [
+    {
+      actor: "svc-ci-runner",
+      source: "AWS",
+      event: "AssumeRole · prod",
+      sev: "critical" as const,
+      sevLabel: "Critical",
+      flag: "🇺🇸",
+      loc: "Virginia",
+      pinned: true,
+    },
+    {
+      actor: "a.okafor",
+      source: "Okta",
+      event: "MFA factor reset",
+      sev: "high" as const,
+      sevLabel: "High",
+      flag: "🇩🇪",
+      loc: "Frankfurt",
+    },
+    {
+      actor: "j.chen",
+      source: "GitHub",
+      event: "Repo set public",
+      sev: "med" as const,
+      sevLabel: "Med",
+      flag: "🇸🇬",
+      loc: "Singapore",
+    },
+    {
+      actor: "m.realname",
+      source: "Google Workspace",
+      event: "External share",
+      sev: "low" as const,
+      sevLabel: "Low",
+      flag: "🇬🇧",
+      loc: "London",
+    },
+  ];
+
   return (
-    <div className={s.frameSm}>
-      <div className={s.controlBar}>
-        <span className={s.search}>Search events</span>
-        <span className={s.ctrlChips}>
-          <span className={s.ctrlChip}>Filters</span>
-          <span className={s.ctrlChip}>Columns</span>
-          <span className={s.ctrlChip}>Density</span>
-          <span className={s.ctrlChip}>Export</span>
-        </span>
+    <div>
+      <div className={s.controllerWrap}>
+        <div className={s.controller}>
+          <CtrlItem d={ICON.search} label="Search" />
+          <CtrlItem d={ICON.filter} label="Filters" />
+          <CtrlItem d={ICON.sliders} label="Adjust view" trailing={ICON.caretUp} />
+          <CtrlItem
+            d={ICON.rows}
+            label={`Row Height · ${DENSITY_LABEL[density]}`}
+            as="button"
+            onClick={cycle}
+            title="Cycle row density"
+          />
+          <CtrlItem d={ICON.download} label="Download" trailing={ICON.caretDown} />
+          <CtrlItem d={ICON.rotateLeft} label="Reset Layout" />
+        </div>
       </div>
-      <div className={s.scrollX}>
-        <table className={`${s.mt} ${s.mtData}`}>
+
+      <div className={`${s.frameSm} ${s.scrollX}`}>
+        <table className={`${s.mt} ${s.mtData} ${s[density]}`}>
           <thead>
             <tr>
+              <th className={s.actionsHead} aria-label="Row actions" />
               <th>Actor</th>
               <th>Source</th>
-              <th>Action</th>
+              <th>Event type</th>
               <th>Severity</th>
-              <th>IP</th>
-              <th>Time</th>
+              <th>Location</th>
             </tr>
           </thead>
           <tbody>
-            <tr className={s.pinned}>
-              <td className={s.strong}>svc-ci-runner</td>
-              <td>AWS</td>
-              <td>AssumeRole · prod</td>
-              <td>
-                <Tag style={SEV.severe}>Severe</Tag>
-              </td>
-              <td className={s.mono}>10.0.0.4</td>
-              <td className={s.mono}>14:02</td>
-            </tr>
-            <tr>
-              <td className={s.strong}>a.okafor</td>
-              <td>Okta</td>
-              <td>MFA reset</td>
-              <td>
-                <Tag style={SEV.high}>High</Tag>
-              </td>
-              <td className={s.mono}>10.0.0.9</td>
-              <td className={s.mono}>13:58</td>
-            </tr>
-            <tr>
-              <td className={s.strong}>j.chen</td>
-              <td>GitHub</td>
-              <td>Repo made public</td>
-              <td>
-                <Tag style={SEV.med}>Med</Tag>
-              </td>
-              <td className={s.mono}>10.0.1.2</td>
-              <td className={s.mono}>13:51</td>
-            </tr>
-            <tr>
-              <td className={s.strong}>m.realname</td>
-              <td>Google Workspace</td>
-              <td>Drive shared externally</td>
-              <td>
-                <Tag style={SEV.low}>Low</Tag>
-              </td>
-              <td className={s.mono}>10.0.2.7</td>
-              <td className={s.mono}>13:47</td>
-            </tr>
+            {rows.map((r) => (
+              <tr key={r.actor} className={r.pinned ? s.pinned : undefined}>
+                <td className={s.rowActions}>
+                  <Icon d={ICON.eye} size={13} className={s.rowActionIcon} />
+                  <Icon d={ICON.edit} size={13} className={s.rowActionIcon} />
+                </td>
+                <td className={s.strong}>{r.actor}</td>
+                <td>{r.source}</td>
+                <td>
+                  <span className={s.eventCell}>
+                    <span>{r.event}</span>
+                    <span className={s.eventHints} aria-hidden="true">
+                      <Icon d={ICON.plus} size={11} />
+                      <Icon d={ICON.minus} size={11} />
+                      <Icon d={ICON.info} size={11} />
+                    </span>
+                  </span>
+                </td>
+                <td>
+                  <Tag style={SEV[r.sev]}>{r.sevLabel}</Tag>
+                </td>
+                <td>
+                  <span className={s.loc}>
+                    <span className={s.flag}>{r.flag}</span>
+                    {r.loc}
+                  </span>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+
       <div className={s.pager}>
         <span className={s.pagerGhost}>‹</span>
         <span className={s.pageOn}>1</span>
@@ -168,7 +315,48 @@ function DataMini() {
   );
 }
 
+/* ---- 03 Interactive: two-line detections, tags, status toggle, menu ---- */
+type DetRow = {
+  name: string;
+  desc: string;
+  src: string;
+  srcColor: keyof typeof SRC;
+  sev: keyof typeof SEV;
+  sevLabel: string;
+  active: boolean;
+};
+
 function InteractiveMini() {
+  const [open, setOpen] = useState<number | null>(null);
+  const rows: DetRow[] = [
+    {
+      name: "Impossible travel",
+      desc: "Two regions, minutes apart",
+      src: "AWS Threat Detection",
+      srcColor: "blue",
+      sev: "high",
+      sevLabel: "High",
+      active: true,
+    },
+    {
+      name: "New admin grant",
+      desc: "Role elevated off-window",
+      src: "Insider Threat Intel",
+      srcColor: "purple",
+      sev: "critical",
+      sevLabel: "Critical",
+      active: true,
+    },
+    {
+      name: "Public repo created",
+      desc: "Visibility set to public",
+      src: "Custom",
+      srcColor: "blue",
+      sev: "med",
+      sevLabel: "Med",
+      active: false,
+    },
+  ];
   return (
     <div className={s.frameSm}>
       <table className={`${s.mt} ${s.mtInteractive}`}>
@@ -176,47 +364,68 @@ function InteractiveMini() {
           <tr>
             <th>Detection</th>
             <th>Source</th>
+            <th>Severity</th>
             <th>Status</th>
-            <th aria-label="Action" />
+            <th className={s.actionsHead}>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td className={s.strong}>Impossible travel</td>
-            <td>Okta</td>
-            <td>
-              <Toggle on />
-            </td>
-            <td className={s.actionCell}>
-              <Kebab />
-            </td>
-          </tr>
-          <tr>
-            <td className={s.strong}>New admin grant</td>
-            <td>Google Workspace</td>
-            <td>
-              <Toggle on />
-            </td>
-            <td className={s.actionCell}>
-              <Kebab />
-            </td>
-          </tr>
-          <tr>
-            <td className={s.strong}>Public repo created</td>
-            <td>GitHub</td>
-            <td>
-              <Toggle on={false} />
-            </td>
-            <td className={s.actionCell}>
-              <Kebab />
-            </td>
-          </tr>
+          {rows.map((r, i) => (
+            <tr key={r.name}>
+              <td>
+                <span className={s.stack}>
+                  <span className={s.detName}>{r.name}</span>
+                  <span className={s.detDesc}>{r.desc}</span>
+                </span>
+              </td>
+              <td>
+                <Tag style={SRC[r.srcColor]}>{r.src}</Tag>
+              </td>
+              <td>
+                <Tag style={SEV[r.sev]}>{r.sevLabel}</Tag>
+              </td>
+              <td>
+                <span className={s.statusCell}>
+                  <Toggle on={r.active} />
+                  <span className={r.active ? s.statusOn : s.statusOff}>
+                    {r.active ? "Active" : "Inactive"}
+                  </span>
+                </span>
+              </td>
+              <td className={s.actionCell}>
+                <div className={s.kebabWrap}>
+                  <button
+                    type="button"
+                    className={s.kebabBtn}
+                    aria-label="Row actions"
+                    aria-expanded={open === i}
+                    onClick={() => setOpen(open === i ? null : i)}
+                  >
+                    <Icon d={ICON.kebab} size={16} />
+                  </button>
+                  {open === i && (
+                    <div className={s.menu} role="menu">
+                      <button type="button" className={s.menuItem} role="menuitem" onClick={() => setOpen(null)}>
+                        <Icon d={ICON.edit} size={13} />
+                        Edit
+                      </button>
+                      <button type="button" className={s.menuItem} role="menuitem" onClick={() => setOpen(null)}>
+                        <Icon d={ICON.copy} size={13} />
+                        Duplicate
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
   );
 }
 
+/* ---- 04 List: link-styled rows ---- */
 function ListMini() {
   const items = [
     { label: "Prod AssumeRole spikes", meta: "12 results" },
@@ -239,7 +448,6 @@ function ListMini() {
 }
 
 /* ---- Cards ---- */
-
 type TableType = {
   n: string;
   key: string;
@@ -270,8 +478,8 @@ const TYPES: TableType[] = [
     title: "Data table",
     purpose: "Large grids you investigate, filter, and page through.",
     rules: [
-      "32px rows, user-adjustable density",
-      "Always-on control panel, pagination with an overflow warning",
+      "User-adjustable row density",
+      "Always-on controller, pagination with an overflow warning",
       "Zebra striping; pinned rows flagged in orange",
     ],
     used: "The heat map",
@@ -283,8 +491,8 @@ const TYPES: TableType[] = [
     title: "Interactive table",
     purpose: "Moderate grids you edit in place.",
     rules: [
-      "Fixed 56px rows for toggles, tags, and controls",
-      "In-line editing and an action column",
+      "Fixed tall rows for toggles, tags, and controls",
+      "In-line editing and a per-row actions menu",
       "No show/hide or column pinning",
     ],
     used: "Detections, alerts, user management",
