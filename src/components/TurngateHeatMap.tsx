@@ -92,8 +92,8 @@ const SRC_W: Weights = { read: 0.22, modify: 0.14, admin: 0.04, junk: 0.1 };
 const LOC_W: Weights = { read: 0.15, modify: 0.05, admin: 0.02, junk: 0.08 };
 
 const IDENTITIES = [
-  { label: "m.realname", seed: 11, shape: { base: 0, amp: 150, peak: 15, spread: 4 } },
-  { label: "a.okafor", seed: 23, shape: { base: 0, amp: 820, peak: 22, spread: 1.7 } },
+  { label: "George Washington", seed: 11, shape: { base: 0, amp: 150, peak: 15, spread: 4 } },
+  { label: "John Adams", seed: 23, shape: { base: 0, amp: 820, peak: 22, spread: 1.7 } },
 ];
 const SOURCE = {
   label: "Google Workspace",
@@ -144,7 +144,7 @@ const CATEGORY_EVENTS: Record<EventType, string[]> = {
   Junk: ["DEVICE_SYNC_EVENT"],
   Noise: ["drive.metadata.sync", "drive.presence.ping", "drive.session.keepalive"],
 };
-const IDENTITY_POOL = ["m.realname", "a.okafor", "j.chen", "svc-ci-runner"];
+const IDENTITY_POOL = ["George Washington", "John Adams"];
 const IP_POOL = ["198.51.100.23", "203.0.113.47", "192.0.2.15", "198.51.100.8"];
 const DATE_NUM = "12/05/2026";
 
@@ -212,7 +212,14 @@ function makeEvents(
   }));
 }
 
-type DrawerData = { label: string; win: string; total: number; events: LogEvent[] };
+type DrawerData = {
+  label: string;
+  win: string;
+  total: number;
+  events: LogEvent[];
+  top: number; // overlay only the board region, not the whole card
+  height: number;
+};
 
 /* ---- Inlined icons (FA solid, viewBox 0 0 640 640) ---- */
 const CARET_DOWN =
@@ -304,6 +311,7 @@ export function TurngateHeatMap() {
   const [tip, setTip] = useState<TipData | null>(null);
   const [drawer, setDrawer] = useState<DrawerData | null>(null);
   const wrapRef = useRef<HTMLElement | null>(null);
+  const boardRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -320,11 +328,14 @@ export function TurngateHeatMap() {
 
   function openDrawer() {
     if (!tip) return;
+    const b = boardRef.current;
     setDrawer({
       label: tip.dlabel,
       win: `${hourWindow(tip.hour)} · ${DATE}`,
       total: tip.total,
       events: makeEvents(tip.hour, tip.total, tip.bd, tip.onlyType, tip.fixedActor, tip.fixedIp),
+      top: b?.offsetTop ?? 0,
+      height: b?.offsetHeight ?? 0,
     });
     setTip(null);
   }
@@ -447,12 +458,12 @@ export function TurngateHeatMap() {
       </ul>
 
       {/* The live grid: actors down, an hourly time series across */}
-      <div className={s.board}>
+      <div className={s.board} ref={boardRef}>
         <div
           className={s.grid}
           style={{ gridTemplateColumns: `var(--label-w) repeat(${HOURS}, var(--cell))` }}
           role="img"
-          aria-label="Heat map of event volume by hour, in UTC, across two identities, the Google Workspace data source broken out by event type, and two source IP addresses, a trusted one in the United States and an untrusted one in Germany. Most rows stay low through the day; late in the window the identity a.okafor and the untrusted German IP both climb to the top of the scale."
+          aria-label="Heat map of event volume by hour, in UTC, across two identities, the Google Workspace data source broken out by event type, and two source IP addresses, a trusted one in the United States and an untrusted one in Germany. Most rows stay low through the day; late in the window the identity John Adams and the untrusted German IP both climb to the top of the scale."
         >
           {rows.map((row, ri) => {
             if (row.kind === "section") {
@@ -568,9 +579,15 @@ export function TurngateHeatMap() {
 
       {drawer && (
         <>
-          <div className={s.scrim} onClick={() => setDrawer(null)} aria-hidden="true" />
+          <div
+            className={s.scrim}
+            style={{ top: drawer.top, height: drawer.height }}
+            onClick={() => setDrawer(null)}
+            aria-hidden="true"
+          />
           <aside
             className={s.drawer}
+            style={{ top: drawer.top, height: drawer.height }}
             role="dialog"
             aria-modal="true"
             aria-label={`Events for ${drawer.label}, ${drawer.win}`}
@@ -641,7 +658,7 @@ export function TurngateHeatMap() {
         A day of audit events, by the hour. Hover any dot for its count and a breakdown by
         event type, or open the drawer to read the individual events behind it; expand a
         data source to split its volume out by event. The identity{" "}
-        <strong>a.okafor</strong> stays quiet until late, then climbs to the top of the
+        <strong>John Adams</strong> stays quiet until late, then climbs to the top of the
         scale at the same hour an untrusted IP in Germany lights up, the shape an
         escalation makes before anyone has read a single log line.
       </figcaption>

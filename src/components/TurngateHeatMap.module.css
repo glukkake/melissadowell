@@ -4,7 +4,7 @@
    system's own treatment. */
 
 .wrap {
-  --label-w: 168px;
+  --label-w: 186px;
   --cell: 24px;
   position: relative;
   margin: var(--space-5, 2rem) 0;
@@ -331,26 +331,27 @@
 }
 
 /* ---- Drawer: the individual events behind a dot, overlaid on the card ---- */
+/* The scrim and drawer cover the board region only (top/height set inline
+   from the board's measured geometry), not the scale or the caption. */
 .scrim {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
   background: rgba(34, 46, 70, 0.28);
-  border-radius: 13px;
+  border-radius: 10px;
   z-index: 10;
   animation: tg-fade 0.14s ease;
 }
 
 .drawer {
   position: absolute;
-  top: 0;
   right: 0;
-  bottom: 0;
   width: min(640px, 94%);
   display: flex;
   flex-direction: column;
   background: #fff;
   border-left: 1px solid #e1e2e8;
-  border-radius: 0 13px 13px 0;
+  border-radius: 0 10px 10px 0;
   box-shadow: -10px 0 30px rgba(34, 46, 70, 0.18);
   z-index: 11;
   overflow: hidden;
@@ -557,6 +558,6 @@
     flex: 0 0 26%;
   }
   .wrap {
-    --label-w: 132px;
+    --label-w: 150px;
   }
 }
