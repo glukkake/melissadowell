@@ -24,6 +24,7 @@
   --tg-inactive: #7786a5;
   --tg-bg: #f3f2f2;
   --tg-radius: 4px;
+  --tg-btn-h: 38px;
 }
 
 .title,
@@ -125,7 +126,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
+  height: var(--tg-btn-h);
+  box-sizing: border-box;
+  padding: 0 16px;
   border-radius: var(--tg-radius);
   font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: 0.875rem;
@@ -147,6 +150,10 @@
 }
 
 .btnText {
+  display: inline-flex;
+  align-items: center;
+  height: var(--tg-btn-h);
+  box-sizing: border-box;
   color: var(--tg-blue);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -159,6 +166,8 @@
 .split {
   display: inline-flex;
   align-items: stretch;
+  height: var(--tg-btn-h);
+  box-sizing: border-box;
   border-radius: var(--tg-radius);
   overflow: hidden;
   background: var(--tg-blue);
@@ -168,7 +177,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 14px;
+  padding: 0 14px;
   color: #fff;
   font-size: 0.875rem;
   font-weight: 600;
@@ -188,7 +197,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  height: var(--tg-btn-h);
+  box-sizing: border-box;
+  padding: 0 12px;
   border-radius: var(--tg-radius);
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--tg-border);
