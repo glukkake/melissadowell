@@ -187,7 +187,7 @@
 }
 
 .flagWrap,
-.shieldWrap {
+.badgeWrap {
   display: inline-flex;
   align-items: center;
   flex: none;
@@ -200,9 +200,14 @@
   box-shadow: 0 0 0 0.5px rgba(34, 46, 70, 0.25);
 }
 
-.shield {
+.trusted {
   flex: none;
   color: #1a8f4b;
+}
+
+.untrusted {
+  flex: none;
+  color: #d97706;
 }
 
 .cell {
@@ -313,7 +318,190 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  cursor: default;
+  cursor: pointer;
+}
+
+.tipExpand:hover {
+  background: #163bbf;
+}
+
+.tipExpand:focus-visible {
+  outline: 2px solid #081385;
+  outline-offset: 2px;
+}
+
+/* ---- Drawer: the individual events behind a dot, overlaid on the card ---- */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 46, 70, 0.28);
+  border-radius: 13px;
+  z-index: 10;
+  animation: tg-fade 0.14s ease;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(380px, 88%);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #e1e2e8;
+  border-radius: 0 13px 13px 0;
+  box-shadow: -10px 0 30px rgba(34, 46, 70, 0.18);
+  z-index: 11;
+  overflow: hidden;
+  animation: tg-slide 0.18s ease;
+}
+
+@keyframes tg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tg-slide {
+  from {
+    transform: translateX(16px);
+    opacity: 0.4;
+  }
+}
+
+.drawerHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.drawerHeadText {
+  min-width: 0;
+}
+
+.drawerTitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #222e46;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawerSub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #7786a5;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawerClose {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: #f3f2f2;
+  color: #5b6472;
+  cursor: pointer;
+}
+
+.drawerClose:hover {
+  background: #e7e9ee;
+  color: #222e46;
+}
+
+.drawerClose:focus-visible {
+  outline: 2px solid #1c49ea;
+  outline-offset: 2px;
+}
+
+.drawerList {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.eventRow {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-bottom: 1px solid #f4f5f7;
+}
+
+.eventTime {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: #5b6472;
+  font-variant-numeric: tabular-nums;
+}
+
+.eventTag {
+  justify-self: start;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tagRead {
+  background: #e8edfd;
+  color: #1c49ea;
+}
+.tagModify {
+  background: #e7e7f4;
+  color: #4a4c8c;
+}
+.tagAdmin {
+  background: #ffe6cf;
+  color: #aa611e;
+}
+.tagJunk {
+  background: #f1f2f4;
+  color: #6b7280;
+}
+.tagNoise {
+  background: #f3f2f2;
+  color: #9aa0ac;
+}
+
+.eventText {
+  font-size: 0.74rem;
+  color: #222e46;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawerEmpty {
+  margin: 0;
+  padding: 24px 18px;
+  font-size: 0.78rem;
+  color: #7786a5;
+  text-align: center;
+}
+
+.drawerFoot {
+  margin: 0;
+  padding: 10px 18px;
+  border-top: 1px solid #eef0f3;
+  font-size: 0.68rem;
+  color: #8a93a2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .caption {
