@@ -341,22 +341,22 @@ export function TurngateHeatMap() {
                   aria-expanded={open}
                   onClick={() => setOpen((o) => !o)}
                 >
+                  <span>{row.label}</span>
                   <Glyph
                     d={CARET_DOWN}
                     size={11}
                     className={`${s.chev} ${open ? s.chevOpen : ""}`}
                   />
-                  <span>{row.label}</span>
                 </button>
               ) : row.kind === "location" && row.flag ? (
                 <span className={s.loc}>
+                  <span>{row.label}</span>
                   <span className={s.flagWrap} title={row.country}>
                     <Flag code={row.flag} />
                   </span>
                   <span className={s.shieldWrap} title="Trusted">
                     <Glyph d={SHIELD_CHECK} size={13} className={s.shield} />
                   </span>
-                  <span>{row.label}</span>
                 </span>
               ) : (
                 <span className={row.indent ? s.eventLabel : undefined}>{row.label}</span>
