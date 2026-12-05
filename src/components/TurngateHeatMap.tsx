@@ -645,11 +645,6 @@ export function TurngateHeatMap() {
             ) : (
               <p className={s.drawerEmpty}>No events in this hour.</p>
             )}
-            {drawer.total > drawer.events.length && (
-              <p className={s.drawerFoot}>
-                Showing {drawer.events.length} of {fmt(drawer.total)}
-              </p>
-            )}
           </aside>
         </>
       )}
