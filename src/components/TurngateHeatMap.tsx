@@ -135,25 +135,20 @@ const locTotals = LOCATIONS.map((loc) => COLS.map((h) => shapeTotal(loc.shape, l
    proportion as the dot's event-type breakdown. ---- */
 type EventType = "Read" | "Modify" | "Admin" | "Junk" | "Noise";
 
-const ACTIONS: Record<EventType, string[]> = {
-  Read: ["Viewed", "Downloaded", "Listed", "Opened", "Exported"],
-  Modify: ["Edited", "Renamed", "Moved", "Updated", "Changed sharing on"],
-  Admin: ["Reset password for", "Changed role of", "Updated policy", "Revoked token for"],
-  Junk: ["Health check", "Token refresh", "Heartbeat ping", "Config poll"],
-  Noise: ["Metadata sync", "Index update", "Session keepalive", "Presence ping"],
+// The real Google Workspace event names from the library, grouped under the
+// tooltip's higher-level categories so the drawer and the tooltip agree.
+const CATEGORY_EVENTS: Record<EventType, string[]> = {
+  Read: ["drive.access.view", "drive.access.login", "drive.access.download"],
+  Modify: ["drive.access.create_file", "drive.access.accept_invite", "drive.access.reject_share"],
+  Admin: ["token.authorize", "token.revoke"],
+  Junk: ["DEVICE_SYNC_EVENT"],
+  Noise: ["drive.metadata.sync", "drive.presence.ping", "drive.session.keepalive"],
 };
-const TARGETS = [
-  "Q4-forecast.xlsx",
-  "/shared/finance",
-  "roadmap.gdoc",
-  "vendor-list.csv",
-  "mailbox rules",
-  "board-deck.pdf",
-  "/drive/legal",
-  "offsite-notes.gdoc",
-];
+const IDENTITY_POOL = ["m.realname", "a.okafor", "j.chen", "svc-ci-runner"];
+const IP_POOL = ["198.51.100.23", "203.0.113.47", "192.0.2.15", "198.51.100.8"];
+const DATE_NUM = "12/05/2026";
 
-type LogEvent = { time: string; type: EventType; text: string };
+type LogEvent = { date: string; clock: string; type: string; identity: string; ip: string };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -171,7 +166,14 @@ function allocate(parts: [EventType, number][], slots: number): [EventType, numb
   return rows.filter((r) => r.c > 0).map((r) => [r.t, r.c] as [EventType, number]);
 }
 
-function makeEvents(hour: number, total: number, bd: Breakdown | null, onlyType: EventType | null): LogEvent[] {
+function makeEvents(
+  hour: number,
+  total: number,
+  bd: Breakdown | null,
+  onlyType: EventType | null,
+  fixedActor: string | null,
+  fixedIp: string | null
+): LogEvent[] {
   const show = Math.min(12, total);
   if (show <= 0) return [];
   const alloc: [EventType, number][] = onlyType
@@ -186,24 +188,27 @@ function makeEvents(hour: number, total: number, bd: Breakdown | null, onlyType:
         ],
         show
       );
-  const out: { sec: number; type: EventType; text: string }[] = [];
+  const out: { sec: number; type: string; identity: string; ip: string }[] = [];
   let idx = 0;
-  for (const [type, count] of alloc) {
+  for (const [cat, count] of alloc) {
     for (let k = 0; k < count; k++) {
       const seed = hour * 131 + idx * 7 + 3;
       const sec = Math.floor(hash(seed, 1.7) * 3600);
-      const action = ACTIONS[type][Math.floor(hash(seed, 2.3) * ACTIONS[type].length)];
-      const system = type === "Junk" || type === "Noise";
-      const target = TARGETS[Math.floor(hash(seed, 5.1) * TARGETS.length)];
-      out.push({ sec, type, text: system ? action : `${action} ${target}` });
+      const names = CATEGORY_EVENTS[cat];
+      const type = names[Math.floor(hash(seed, 2.3) * names.length)];
+      const identity = fixedActor ?? IDENTITY_POOL[Math.floor(hash(seed, 4.1) * IDENTITY_POOL.length)];
+      const ip = fixedIp ?? IP_POOL[Math.floor(hash(seed, 6.7) * IP_POOL.length)];
+      out.push({ sec, type, identity, ip });
       idx++;
     }
   }
   out.sort((a, b) => a.sec - b.sec);
   return out.map((e) => ({
-    time: `${pad(hour)}:${pad(Math.floor(e.sec / 60))}:${pad(e.sec % 60)}`,
+    date: DATE_NUM,
+    clock: `${pad(hour)}:${pad(Math.floor(e.sec / 60))}:${pad(e.sec % 60)} UTC`,
     type: e.type,
-    text: e.text,
+    identity: e.identity,
+    ip: e.ip,
   }));
 }
 
@@ -218,6 +223,10 @@ const TRIANGLE_WARN =
   "M320 64C334.7 64 348.2 72.1 355.2 85L571.2 485C577.9 497.4 577.6 512.4 570.4 524.5C563.2 536.6 550.1 544 536 544L104 544C89.9 544 76.8 536.6 69.6 524.5C62.4 512.4 62.1 497.4 68.8 485L284.8 85C291.8 72.1 305.3 64 320 64zM320 416C302.3 416 288 430.3 288 448C288 465.7 302.3 480 320 480C337.7 480 352 465.7 352 448C352 430.3 337.7 416 320 416zM320 224C301.8 224 287.3 239.5 288.6 257.7L296 361.7C296.9 374.2 307.4 384 319.9 384C332.5 384 342.9 374.3 343.8 361.7L351.2 257.7C352.5 239.5 338.1 224 319.8 224z";
 const XMARK =
   "M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z";
+const EYE =
+  "M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z";
+const CLIPBOARD =
+  "M448 96L439.4 96C428.4 76.9 407.7 64 384 64L256 64C232.3 64 211.6 76.9 200.6 96L192 96C156.7 96 128 124.7 128 160L128 512C128 547.3 156.7 576 192 576L448 576C483.3 576 512 547.3 512 512L512 160C512 124.7 483.3 96 448 96zM264 176C250.7 176 240 165.3 240 152C240 138.7 250.7 128 264 128L376 128C389.3 128 400 138.7 400 152C400 165.3 389.3 176 376 176L264 176z";
 
 function Glyph({ d, size = 13, className }: { d: string; size?: number; className?: string }) {
   return (
@@ -270,6 +279,8 @@ type TipData = {
   total: number;
   dlabel: string;
   onlyType: EventType | null;
+  fixedActor: string | null;
+  fixedIp: string | null;
 };
 
 // A render row: either a group heading or a data row with a dot series.
@@ -313,7 +324,7 @@ export function TurngateHeatMap() {
       label: tip.dlabel,
       win: `${hourWindow(tip.hour)} · ${DATE}`,
       total: tip.total,
-      events: makeEvents(tip.hour, tip.total, tip.bd, tip.onlyType),
+      events: makeEvents(tip.hour, tip.total, tip.bd, tip.onlyType, tip.fixedActor, tip.fixedIp),
     });
     setTip(null);
   }
@@ -359,6 +370,8 @@ export function TurngateHeatMap() {
       total,
       dlabel: isEvent ? row.context ?? row.label : row.label,
       onlyType: isEvent ? (row.label as EventType) : null,
+      fixedActor: row.kind === "actor" ? row.label : null,
+      fixedIp: row.kind === "location" ? row.label : null,
     });
   }
 
@@ -580,15 +593,38 @@ export function TurngateHeatMap() {
               </button>
             </header>
             {drawer.events.length > 0 ? (
-              <ul className={s.drawerList}>
-                {drawer.events.map((e, i) => (
-                  <li key={i} className={s.eventRow}>
-                    <span className={s.eventTime}>{e.time}</span>
-                    <span className={`${s.eventTag} ${s[`tag${e.type}`]}`}>{e.type}</span>
-                    <span className={s.eventText}>{e.text}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className={s.drawerScroll}>
+                <table className={s.evTable}>
+                  <thead>
+                    <tr>
+                      <th className={s.evLogsHead}>Raw Log</th>
+                      <th>Time</th>
+                      <th>Event Type</th>
+                      <th>Identity</th>
+                      <th>IP Address</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {drawer.events.map((e, i) => (
+                      <tr key={i}>
+                        <td className={s.evLogs}>
+                          <Glyph d={EYE} size={14} className={s.evLogIcon} />
+                          <Glyph d={CLIPBOARD} size={14} className={s.evLogIcon} />
+                        </td>
+                        <td>
+                          <span className={s.evTime}>
+                            <span className={s.evDate}>{e.date}</span>
+                            <span className={s.evClock}>{e.clock}</span>
+                          </span>
+                        </td>
+                        <td className={s.evType}>{e.type}</td>
+                        <td className={s.evId}>{e.identity}</td>
+                        <td className={s.evIp}>{e.ip}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             ) : (
               <p className={s.drawerEmpty}>No events in this hour.</p>
             )}
