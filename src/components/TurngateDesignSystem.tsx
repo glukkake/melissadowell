@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import styles from "./DesignSystemShowcase.module.css";
 import t from "./TurngateDesignSystem.module.css";
 
@@ -137,19 +136,6 @@ function Swatches({ items, cols = 4 }: { items: Token[]; cols?: number }) {
   );
 }
 
-// The real dot ramp, read from the Heat Dots component's SVGs: a grey "none"
-// dot (#DCDCDC), then the three Dot colours (slate, royal, navy) as the dot
-// grows from 5px to the full 23px inside its 24px cell. Size and colour climb
-// together — the two-channel read the product was built around.
-const HEAT_STEPS: { label: string; hex: string; size: number }[] = [
-  { label: "None", hex: "#DCDCDC", size: 5 },
-  { label: "1", hex: "#445386", size: 9 },
-  { label: "2", hex: "#445386", size: 13 },
-  { label: "3", hex: "#3C5AEB", size: 17 },
-  { label: "4", hex: "#3C5AEB", size: 20 },
-  { label: "5", hex: "#081385", size: 23 },
-];
-
 // Pulled from the Typography page: the system pairs Roboto Flex (display, H1,
 // H3) with Roboto (H2, body, caption) — not one face throughout.
 const TYPE_SCALE: { sample: string; meta: string; cls: string }[] = [
@@ -197,26 +183,6 @@ const SOURCE_TAGS: Tag[] = [
   SRC_BOX,
 ];
 
-const HEAT_ACTORS = [
-  "svc-ci-runner",
-  "a.okafor",
-  "Terraform Cloud",
-  "j.chen",
-  "m.realname",
-];
-const HEAT_MATRIX: number[][] = [
-  [0, 1, 0, 2, 1, 0, 1, 3, 2, 4, 3, 5, 4, 5],
-  [1, 0, 1, 0, 2, 1, 0, 1, 0, 1, 2, 1, 0, 1],
-  [0, 0, 2, 1, 0, 3, 1, 0, 2, 1, 0, 1, 2, 0],
-  [1, 1, 0, 1, 0, 0, 2, 0, 1, 0, 1, 0, 0, 1],
-  [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0],
-];
-
-function heatValue(v: number) {
-  const step = HEAT_STEPS[v] ?? HEAT_STEPS[0];
-  return { size: step.size, hex: step.hex };
-}
-
 /* A query-builder boolean chip: outline pill, a with/not operator segment, the
    value, and a filled circular remove. Colour carries the state (blue active,
    green changed). */
@@ -256,9 +222,9 @@ export function TurngateDesignSystem() {
             A 189-component React library, built from scratch on a Material UI
             base so engineering had something to build against while I designed
             the custom parts. The whole system points at one job: making a dozen
-            inconsistent audit sources legible. Its centre of gravity is the heat
-            map, and the data-visualization language that makes thousands of
-            events readable at a glance.
+            inconsistent audit sources legible. The heat map above is built from
+            these same tokens, type, and components, as is every workflow in the
+            product.
           </p>
         </header>
 
@@ -386,70 +352,6 @@ export function TurngateDesignSystem() {
               <span className={t.errMsg}>Enter a complete IPv4 address.</span>
             </div>
           </div>
-        </div>
-
-        {/* ---- Live heat map ---- */}
-        <div className={styles.compBlock}>
-          <p className={styles.compLabel}>The heat map</p>
-          <p className={t.scaleNote}>
-            The product&rsquo;s signature. A dot encodes volume on two channels
-            at once, size and colour, so one dot reads against the next even for
-            users with colour-vision deficiency. The range stays deliberately
-            narrow: enough steps to tell a low dot from one about to jump a size,
-            not so many that two steps become indistinguishable.
-          </p>
-          <ul className={t.heatScale} role="list">
-            {HEAT_STEPS.map((s) => (
-              <li key={s.label} className={t.heatStep}>
-                <span
-                  className={t.heatDot}
-                  style={{ width: s.size, height: s.size, background: s.hex }}
-                  aria-hidden="true"
-                />
-                <span className={t.heatMeta}>
-                  <span className={t.heatLabel}>{s.label}</span>
-                  <span className={t.heatHex}>{s.hex}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className={t.heatmap}>
-            <div
-              className={t.heatGrid}
-              style={{
-                gridTemplateColumns: `auto repeat(${HEAT_MATRIX[0].length}, 24px)`,
-              }}
-              role="img"
-              aria-label="Investigation heat map: five actors across fourteen time buckets, with a service CI runner escalating to the highest level at the end of the window."
-            >
-              {HEAT_ACTORS.map((actor, ri) => (
-                <Fragment key={actor}>
-                  <div className={t.heatRowLabel}>{actor}</div>
-                  {HEAT_MATRIX[ri].map((v, ci) => {
-                    const d = heatValue(v);
-                    return (
-                      <div key={`${actor}-${ci}`} className={t.heatCell}>
-                        <span
-                          className={t.heatCellDot}
-                          style={{
-                            width: d.size,
-                            height: d.size,
-                            background: d.hex,
-                          }}
-                        />
-                      </div>
-                    );
-                  })}
-                </Fragment>
-              ))}
-            </div>
-          </div>
-          <p className={t.heatCaption}>
-            The same encoding at work: thousands of audit events compressed into
-            one screen, scannable by actor and time. Here the CI runner climbs to
-            the top of the scale at the end of the window, the shape an
-            escalation makes before anyone has read a single log line.
-          </p>
         </div>
       </div>
       <p className={styles.frameNote}>

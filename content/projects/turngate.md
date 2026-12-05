@@ -30,16 +30,31 @@ Three years covers a lot of ground. A few highlights:
 
 - **Built the design language from scratch.** Once I'd set the type and color foundations, we built on Material UI as a base. That gave the devs a library to start from while I focused on the custom components.
 
-- **The heat map, our focal point.** To ingest and display thousands of individual logs by actor, data source, and location, I landed on a heat map across a variable time series. I used dots of variable size and color for a multimodal read that kept accessibility front of mind: a limited color range that avoids combinations users with color-vision deficiencies struggle to tell apart, and limited sizes so it's easy to see that one dot is bigger or smaller than the next. The range later expanded so users could tell whether a small dot sat at the low end of its data points or was near the top and about to jump a size. That mattered once real logs came in and I saw the scale: fitting thousands of events into a single on-screen time period.
+- **The heat map, our focal point.** To read thousands of logs by actor, data source, and time at a glance, I landed on a heat map across a variable time series. It became the product's signature view, and it gets a closer look below.
 
 - **Designed the end-to-end platform.** I designed the full set of workflows: an integration wizard spanning identity, productivity, and AI cloud apps; alerting and alert detail; per-tenant user and role management; data-source health visualizations; and, later, AI monitoring. As we brought AI into our own stack, I researched and piloted MCP connections between Figma, our repo, and our AI agent to shorten the design-to-code handoff, and shipped a handful of merged pull requests into the React codebase myself.
 
-<!--design-system-->
+## The heat map
+
+The heat map was the original idea behind the whole product: a way to take a dozen inconsistent sources of audit data and make them legible as a single, followable story. Instead of reading logs line by line, you read a shape.
+
+<!--heatmap-->
+
+Each dot encodes volume on two channels at once, size and color, so one dot reads against the next even for users with color-vision deficiency. I kept the range deliberately narrow: enough steps to tell a low dot from one about to jump a size, not so many that two steps become hard to tell apart. It later expanded so a user could see whether a small dot sat at the low end of its data points or was near the top and about to climb. That mattered once real logs arrived and I saw the scale, fitting thousands of events into a single on-screen time period.
 
 <figure>
   <video src="/projects/turngate/how-it-works-1.mp4" poster="/projects/turngate/how-it-works-1-poster.jpg" autoplay muted loop playsinline controls></video>
   <figcaption>The heat map in action: narrowing an investigation to a single actor and data source.</figcaption>
 </figure>
+
+<figure>
+  <video src="/projects/turngate/how-it-works-2.mp4" poster="/projects/turngate/how-it-works-2-poster.jpg" autoplay muted loop playsinline controls></video>
+  <figcaption>Reading activity across identities, data sources, and a time range at a glance.</figcaption>
+</figure>
+
+The same view later held robot actors alongside human ones: once AI agents entered the picture, an agent was just another row in the heat map, read exactly the way a person was.
+
+<!--design-system-->
 
 ## Four tables from one component
 
@@ -51,14 +66,9 @@ So I split tables into four purpose-built types, each with its own rules for den
 
 Writing the rules down settled arguments before they started. Every table had a type, and the type decided how it behaved, from row height to which header menus it was even allowed to show.
 
-## Expanding into AI-agent observability
+## AI-agent observability
 
-In Turngate's last year, I led the product's expansion into AI-agent observability. The goal: let users see what autonomous agents were actually doing, from session duration, token use, and cost to the full prompt and tool-call history, with protections that hid sensitive data from roles that didn't need that access. It's the same problem as the audit-log work, making opaque activity legible, but with robot actors sitting alongside the human ones.
-
-<figure>
-  <video src="/projects/turngate/how-it-works-2.mp4" poster="/projects/turngate/how-it-works-2-poster.jpg" autoplay muted loop playsinline controls></video>
-  <figcaption>Reading activity across identities, data sources, and a time range at a glance.</figcaption>
-</figure>
+In the product's last year, I led its move into AI-agent observability: watching what autonomous agents were doing, not only the humans they act for. In the heat map, an agent was just another actor, read the same way. Alongside that we built a dedicated layer of data visualization for agent activity, with sensitive detail hidden from roles that didn't need it. It's the same problem as the audit-log work, making opaque activity legible, now with robot actors in the mix.
 
 ## Impact
 

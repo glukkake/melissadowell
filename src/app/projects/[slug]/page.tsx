@@ -6,6 +6,7 @@ import { Highlights, type Highlight } from "@/components/Highlights";
 import { DesignSystemShowcase } from "@/components/DesignSystemShowcase";
 import { ArmadilloDesignSystem } from "@/components/ArmadilloDesignSystem";
 import { TurngateDesignSystem } from "@/components/TurngateDesignSystem";
+import { TurngateHeatMap } from "@/components/TurngateHeatMap";
 import { TurngateTables } from "@/components/TurngateTables";
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
@@ -76,12 +77,13 @@ export default async function ProjectPage({ params }: Params) {
         : DesignSystemShowcase;
   const EMBEDS: Record<string, React.ReactNode> = {
     "design-system": <Exhibit />,
+    heatmap: dsName === "turngate" ? <TurngateHeatMap /> : null,
     tables: dsName === "turngate" ? <TurngateTables /> : null,
   };
   // split() with a capturing group keeps the marker keys, so segments alternate
   // prose / key / prose / key / prose …
   const segments = doc
-    ? doc.html.split(/<!--(design-system|tables)-->/)
+    ? doc.html.split(/<!--(design-system|heatmap|tables)-->/)
     : [];
   // Opt a case study into a full-width body (text + images fill the article
   // width, matching the header and exhibit) instead of the reading column.
