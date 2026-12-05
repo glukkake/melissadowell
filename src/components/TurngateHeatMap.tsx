@@ -102,11 +102,24 @@ const SOURCE = {
   seed: 31,
   shape: { base: 22, amp: 1080, peak: 14, spread: 5 },
 };
-const LOCATION = {
-  label: "198.51.100.23",
-  seed: 47,
-  shape: { base: 0, amp: 72, peak: 22, spread: 2.2 },
-};
+// Documentation-range IPs (RFC 5737). One at home, one abroad; the foreign
+// one carries the late spike that tracks a.okafor's.
+const LOCATIONS = [
+  {
+    label: "198.51.100.23",
+    seed: 47,
+    flag: "us" as const,
+    country: "United States",
+    shape: { base: 0, amp: 52, peak: 15, spread: 5 },
+  },
+  {
+    label: "203.0.113.47",
+    seed: 53,
+    flag: "de" as const,
+    country: "Germany",
+    shape: { base: 0, amp: 78, peak: 22, spread: 2 },
+  },
+];
 
 // Precompute once at module load — deterministic, so SSR and client agree.
 const idTotals = IDENTITIES.map((id) => COLS.map((h) => shapeTotal(id.shape, id.seed, h)));
@@ -114,15 +127,13 @@ const srcTotals = COLS.map((h) => shapeTotal(SOURCE.shape, SOURCE.seed, h));
 const srcBreaks = srcTotals.map((t) => breakdown(t, SRC_W));
 const readTotals = srcBreaks.map((b) => b.read);
 const modifyTotals = srcBreaks.map((b) => b.modify);
-const locTotals = COLS.map((h) => shapeTotal(LOCATION.shape, LOCATION.seed, h));
+const locTotals = LOCATIONS.map((loc) => COLS.map((h) => shapeTotal(loc.shape, loc.seed, h)));
 
 /* ---- Inlined icons (FA solid, viewBox 0 0 640 640) ---- */
-const EYE =
-  "M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z";
-const CLIPBOARD =
-  "M448 96L439.4 96C428.4 76.9 407.7 64 384 64L256 64C232.3 64 211.6 76.9 200.6 96L192 96C156.7 96 128 124.7 128 160L128 512C128 547.3 156.7 576 192 576L448 576C483.3 576 512 547.3 512 512L512 160C512 124.7 483.3 96 448 96zM264 176C250.7 176 240 165.3 240 152C240 138.7 250.7 128 264 128L376 128C389.3 128 400 138.7 400 152C400 165.3 389.3 176 376 176L264 176z";
 const CARET_DOWN =
   "M300.3 440.8C312.9 451 331.4 450.3 343.1 438.6L471.1 310.6C480.3 301.4 483 287.7 478 275.7C473 263.7 461.4 256 448.5 256L192.5 256C179.6 256 167.9 263.8 162.9 275.8C157.9 287.8 160.7 301.5 169.9 310.6L297.9 438.6L300.3 440.8z";
+const SHIELD_CHECK =
+  "M320.1 64C324.7 64 329.3 65 333.4 66.9L521.8 146.8C543.8 156.1 560.2 177.8 560.1 204C559.6 303.2 518.8 484.7 346.4 567.2C329.7 575.2 310.3 575.2 293.7 567.2C121.3 484.7 80.6 303.3 80.1 204C80 177.8 96.4 156.1 118.4 146.8L306.7 66.9C310.8 65 315.4 64 320.1 64zM411 228.6C400.3 220.8 385.3 223.2 377.5 233.9L291.9 351.6L265.4 324.2C256.2 314.7 241 314.4 231.5 323.6C222 332.8 221.7 348 230.9 357.5L277.3 405.5C282.2 410.6 289.1 413.3 296.2 412.8C303.3 412.3 309.8 408.7 314 403L416.3 262.1C424.1 251.4 421.7 236.4 411 228.6z";
 
 function Glyph({ d, size = 13, className }: { d: string; size?: number; className?: string }) {
   return (
@@ -135,6 +146,28 @@ function Glyph({ d, size = 13, className }: { d: string; size?: number; classNam
       focusable="false"
     >
       <path fill="currentColor" d={d} />
+    </svg>
+  );
+}
+
+// Small, self-drawn flags (no emoji: they fall back to letters on Windows).
+function Flag({ code }: { code: "us" | "de" }) {
+  if (code === "de") {
+    return (
+      <svg className={s.flag} width={17} height={12} viewBox="0 0 18 12" aria-hidden="true">
+        <rect width="18" height="4" fill="#000000" />
+        <rect y="4" width="18" height="4" fill="#DD0000" />
+        <rect y="8" width="18" height="4" fill="#FFCE00" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={s.flag} width={17} height={12} viewBox="0 0 18 12" aria-hidden="true">
+      <rect width="18" height="12" fill="#B22234" />
+      <rect y="1.714" width="18" height="1.714" fill="#ffffff" />
+      <rect y="5.143" width="18" height="1.714" fill="#ffffff" />
+      <rect y="8.571" width="18" height="1.714" fill="#ffffff" />
+      <rect width="7.3" height="6.857" fill="#3c3b6e" />
     </svg>
   );
 }
@@ -159,7 +192,8 @@ type RowMeta =
       totals: number[];
       weights: Weights | null; // full breakdown tooltip when set
       context: string | null; // simpler tooltip line otherwise
-      icons?: boolean; // location: Logs icons
+      flag?: "us" | "de"; // location: country flag + trusted mark
+      country?: string;
       toggle?: boolean; // source: expand/collapse
       indent?: boolean; // event: nested under its source
     };
@@ -248,14 +282,17 @@ export function TurngateHeatMap() {
     });
   }
   rows.push({ kind: "section", label: "Locations" });
-  rows.push({
-    kind: "location",
-    label: LOCATION.label,
-    totals: locTotals,
-    weights: LOC_W,
-    context: null,
-    icons: true,
-  });
+  LOCATIONS.forEach((loc, i) =>
+    rows.push({
+      kind: "location",
+      label: loc.label,
+      totals: locTotals[i],
+      weights: LOC_W,
+      context: null,
+      flag: loc.flag,
+      country: loc.country,
+    })
+  );
 
   return (
     <figure className={s.wrap} ref={wrapRef}>
@@ -282,16 +319,8 @@ export function TurngateHeatMap() {
           className={s.grid}
           style={{ gridTemplateColumns: `var(--label-w) repeat(${HOURS}, var(--cell))` }}
           role="img"
-          aria-label="Heat map of event volume by hour, in UTC, across two identities, the Google Workspace data source broken out by event type, and a source IP address. Most rows stay low through the day; late in the window the identity a.okafor and the IP 198.51.100.23 both climb to the top of the scale."
+          aria-label="Heat map of event volume by hour, in UTC, across two identities, the Google Workspace data source broken out by event type, and two source IP addresses, one in the United States and one in Germany, each marked trusted. Most rows stay low through the day; late in the window the identity a.okafor and the German IP both climb to the top of the scale."
         >
-          {/* column header: the hour ticks */}
-          <div className={`${s.rowLabel} ${s.cornerLabel}`} aria-hidden="true" />
-          {COLS.map((h) => (
-            <div key={`h-${h}`} className={s.hourTick} aria-hidden="true">
-              {h % 3 === 0 ? String(h).padStart(2, "0") : ""}
-            </div>
-          ))}
-
           {rows.map((row, ri) => {
             if (row.kind === "section") {
               return (
@@ -300,7 +329,7 @@ export function TurngateHeatMap() {
                   className={s.section}
                   style={{ gridColumn: "1 / -1" }}
                 >
-                  <span className={s.sectionLabel}>{row.label}</span>
+                  {row.label}
                 </div>
               );
             }
@@ -319,10 +348,14 @@ export function TurngateHeatMap() {
                   />
                   <span>{row.label}</span>
                 </button>
-              ) : row.kind === "location" && row.icons ? (
+              ) : row.kind === "location" && row.flag ? (
                 <span className={s.loc}>
-                  <Glyph d={EYE} className={s.locIcon} />
-                  <Glyph d={CLIPBOARD} className={s.locIcon} />
+                  <span className={s.flagWrap} title={row.country}>
+                    <Flag code={row.flag} />
+                  </span>
+                  <span className={s.shieldWrap} title="Trusted">
+                    <Glyph d={SHIELD_CHECK} size={13} className={s.shield} />
+                  </span>
                   <span>{row.label}</span>
                 </span>
               ) : (
@@ -401,8 +434,8 @@ export function TurngateHeatMap() {
         A day of audit events, by the hour. Hover any dot for its count, the UTC hour it
         covers, and a breakdown by event type; expand a data source to split its volume
         out by event. The identity <strong>a.okafor</strong> stays quiet until late, then
-        climbs to the top of the scale at the same hour an unfamiliar IP lights up, the
-        shape an escalation makes before anyone has read a single log line.
+        climbs to the top of the scale at the same hour a second location does, the shape
+        an escalation makes before anyone has read a single log line.
       </figcaption>
     </figure>
   );

@@ -85,21 +85,6 @@
   width: max-content;
 }
 
-/* Column header: faint hour ticks every three hours. */
-.hourTick {
-  font-size: 0.6rem;
-  font-weight: 500;
-  color: #a2a9b6;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  padding-bottom: 2px;
-}
-
-.cornerLabel {
-  height: 0;
-  padding: 0;
-}
-
 /* Row labels: right-aligned so names terminate at the same edge, with
    ragged (hanging) characters on the left. Pinned left so they stay put
    while the dot columns scroll. */
@@ -122,24 +107,28 @@
   font-weight: 400;
 }
 
-/* Section headings spanning the full grid width. */
+/* Section dividers: a centred label with a rule running out to each side,
+   spanning the full grid width. */
 .section {
-  margin-top: 6px;
-  padding: 10px 0 5px;
-  border-top: 1px solid #eef0f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 9px 0 7px;
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8a93a2;
 }
 
-/* Pinned so the heading stays visible while the dot columns scroll. */
-.sectionLabel {
-  position: sticky;
-  left: 0;
-  background: #fff;
-  padding-right: 8px;
+.section::before,
+.section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e7e9ee;
 }
 
 /* Data-source disclosure toggle (chevron + name), right-aligned. */
@@ -192,14 +181,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 5px;
+  gap: 6px;
   width: 100%;
   font-variant-numeric: tabular-nums;
 }
 
-.locIcon {
+.flagWrap,
+.shieldWrap {
+  display: inline-flex;
+  align-items: center;
   flex: none;
-  color: #7786a5;
+  cursor: help;
+}
+
+.flag {
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 0.5px rgba(34, 46, 70, 0.25);
+}
+
+.shield {
+  flex: none;
+  color: #1a8f4b;
 }
 
 .cell {
