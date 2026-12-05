@@ -40,12 +40,9 @@ The heat map was the original idea behind the whole product: a way to take a doz
 
 <!--heatmap-->
 
-Each dot encodes volume on two channels at once, size and color, so one dot reads against the next even for users with color-vision deficiency. I kept the range deliberately narrow: enough steps to tell a low dot from one about to jump a size, not so many that two steps become hard to tell apart. It later expanded so a user could see whether a small dot sat at the low end of its data points or was near the top and about to climb. That mattered once real logs arrived and I saw the scale, fitting thousands of events into a single on-screen time period.
+Each dot encodes volume on two channels at once, size and color, so one dot reads against the next even for users with color-vision deficiency. I kept the range deliberately narrow: enough steps to tell a low dot from one about to jump a size, not so many that two steps become hard to tell apart. Hovering a dot opened its count for that hour and a breakdown by event type, with a button to open the drawer and read the individual events behind it; expanding a data source split its volume out by event. It later expanded so a user could see whether a small dot sat at the low end of its data points or was near the top and about to climb. That mattered once real logs arrived and I saw the scale, fitting thousands of events into a single on-screen time period.
 
-<figure>
-  <video src="/projects/turngate/how-it-works-1.mp4" poster="/projects/turngate/how-it-works-1-poster.jpg" autoplay muted loop playsinline controls></video>
-  <figcaption>The heat map in action: narrowing an investigation to a single actor and data source.</figcaption>
-</figure>
+The prototype above is that interaction in miniature. At the product's real scale, across far more identities, sources, and locations, it looked like this:
 
 <figure>
   <video src="/projects/turngate/how-it-works-2.mp4" poster="/projects/turngate/how-it-works-2-poster.jpg" autoplay muted loop playsinline controls></video>
