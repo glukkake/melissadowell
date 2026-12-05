@@ -242,7 +242,7 @@ function DataMini() {
     {
       actor: "svc-ci-runner",
       source: "AWS",
-      event: "AssumeRole · prod",
+      event: "sts.assume_role",
       sev: "critical" as const,
       sevLabel: "Critical",
       flag: "🇺🇸",
@@ -252,7 +252,7 @@ function DataMini() {
     {
       actor: "a.okafor",
       source: "Okta",
-      event: "MFA factor reset",
+      event: "user.mfa.factor.reset",
       sev: "high" as const,
       sevLabel: "High",
       flag: "🇩🇪",
@@ -261,7 +261,7 @@ function DataMini() {
     {
       actor: "j.chen",
       source: "GitHub",
-      event: "Repo set public",
+      event: "repo.change_visibility",
       sev: "med" as const,
       sevLabel: "Med",
       flag: "🇸🇬",
@@ -270,7 +270,7 @@ function DataMini() {
     {
       actor: "m.realname",
       source: "Google Workspace",
-      event: "External share",
+      event: "drive.access.external_share",
       sev: "low" as const,
       sevLabel: "Low",
       flag: "🇬🇧",
@@ -336,7 +336,7 @@ function DataMini() {
                 <td>{r.source}</td>
                 <td>
                   <span className={s.eventCell}>
-                    <span>{r.event}</span>
+                    <span className={s.eventType}>{r.event}</span>
                     <span className={s.eventHints} aria-hidden="true">
                       <Icon d={ICON.plus} size={11} />
                       <Icon d={ICON.minus} size={11} />
@@ -396,27 +396,27 @@ function InteractiveMini() {
   }, [open]);
   const rows: DetRow[] = [
     {
-      name: "Impossible travel",
-      desc: "Two regions, minutes apart",
+      name: "MFA Disabled for Admin Account",
+      desc: "Alerts when MFA is disabled for admin accounts",
       src: "AWS Threat Detection",
       srcColor: "blue",
-      sev: "high",
-      sevLabel: "High",
-      active: true,
-    },
-    {
-      name: "New admin grant",
-      desc: "Role elevated off-window",
-      src: "Insider Threat Intel",
-      srcColor: "purple",
       sev: "critical",
       sevLabel: "Critical",
       active: true,
     },
     {
-      name: "Public repo created",
-      desc: "Visibility set to public",
-      src: "Custom",
+      name: "Anomalous File Access Burst",
+      desc: "Sudden spike in file access across repositories",
+      src: "Insider Threat Intelligence",
+      srcColor: "purple",
+      sev: "low",
+      sevLabel: "Low",
+      active: true,
+    },
+    {
+      name: "Unauthorized IAM Policy Change",
+      desc: "Detects unauthorized IAM policy modifications",
+      src: "AWS Threat Detection",
       srcColor: "blue",
       sev: "med",
       sevLabel: "Med",

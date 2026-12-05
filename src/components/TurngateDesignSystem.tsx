@@ -259,18 +259,18 @@ export function TurngateDesignSystem() {
           <p className={styles.compLabel}>Buttons</p>
           <div className={t.btnRow}>
             <span className={`${t.btn} ${t.btnPrimary}`}>
-              <Icon path={ICON.search} />
-              Run query
+              <Icon path={ICON.floppy} />
+              Save New
             </span>
             <span className={`${t.btn} ${t.btnSecondary}`}>
               <Icon path={ICON.floppy} />
-              Save view
+              Save As
             </span>
-            <span className={t.btnText}>Clear selections</span>
+            <span className={t.btnText}>Clear</span>
             <span className={t.split}>
               <span className={t.splitMain}>
                 <Icon path={ICON.floppy} />
-                Save new
+                Save Changes
               </span>
               <span className={t.splitCaret}>
                 <Icon path={ICON.caret} size={12} />
@@ -278,7 +278,7 @@ export function TurngateDesignSystem() {
             </span>
             <span className={t.statusTrigger}>
               <Icon path={ICON.eye} />
-              Needs review
+              Needs Review
               <span className={t.caretGap}>
                 <Icon path={ICON.caret} size={12} />
               </span>
