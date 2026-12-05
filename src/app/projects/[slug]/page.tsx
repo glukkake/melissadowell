@@ -5,6 +5,7 @@ import { Prose } from "@/components/Prose";
 import { Highlights, type Highlight } from "@/components/Highlights";
 import { DesignSystemShowcase } from "@/components/DesignSystemShowcase";
 import { ArmadilloDesignSystem } from "@/components/ArmadilloDesignSystem";
+import { TurngateDesignSystem } from "@/components/TurngateDesignSystem";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { allProjects, projects } from "@/lib/projects";
@@ -69,7 +70,11 @@ export default async function ProjectPage({ params }: Params) {
   const dsName =
     typeof doc?.data.designSystem === "string" ? doc.data.designSystem : null;
   const Exhibit =
-    dsName === "armadillo" ? ArmadilloDesignSystem : DesignSystemShowcase;
+    dsName === "armadillo"
+      ? ArmadilloDesignSystem
+      : dsName === "turngate"
+        ? TurngateDesignSystem
+        : DesignSystemShowcase;
   // Opt a case study into a full-width body (text + images fill the article
   // width, matching the header and exhibit) instead of the reading column.
   const fullWidth = doc?.data.fullWidth === true;

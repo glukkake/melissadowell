@@ -1,5 +1,15 @@
 ---
 repo: "https://github.com/melisdowell"
+fullWidth: true
+designSystem: "turngate"
+highlightsTitle: "At a glance"
+highlights:
+  - title: "Founding designer, three years"
+    body: "Sole designer from pre-product through launch and the 2026 wind-down, owning the visual language, the **189-component system**, research, and front-end."
+  - title: "Made the logs legible"
+    body: "Turned a dozen inconsistent audit sources into **one followable story**, with a heat map that scales to thousands of events in a single view."
+  - title: "Into AI-agent observability"
+    body: "Led the platform's expansion to **watch autonomous agents** alongside the humans they act for, hiding sensitive data from roles that didn't need it."
 ---
 
 ## Context
@@ -23,6 +33,8 @@ Three years covers a lot of ground. A few highlights:
 - **The heat map, our focal point.** To ingest and display thousands of individual logs by actor, data source, and location, I landed on a heat map across a variable time series. I used dots of variable size and color for a multimodal read that kept accessibility front of mind: a limited color range that avoids combinations users with color-vision deficiencies struggle to tell apart, and limited sizes so it's easy to see that one dot is bigger or smaller than the next. The range later expanded so users could tell whether a small dot sat at the low end of its data points or was near the top and about to jump a size. That mattered once real logs came in and I saw the scale: fitting thousands of events into a single on-screen time period.
 
 - **Designed the end-to-end platform.** I designed the full set of workflows: an integration wizard spanning identity, productivity, and AI cloud apps; alerting and alert detail; per-tenant user and role management; data-source health visualizations; and, later, AI monitoring. As we brought AI into our own stack, I researched and piloted MCP connections between Figma, our repo, and our AI agent to shorten the design-to-code handoff, and shipped a handful of merged pull requests into the React codebase myself.
+
+<!--design-system-->
 
 <figure>
   <video src="/projects/turngate/how-it-works-1.mp4" poster="/projects/turngate/how-it-works-1-poster.jpg" autoplay muted loop playsinline controls></video>

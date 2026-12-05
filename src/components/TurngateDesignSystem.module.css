@@ -1,0 +1,516 @@
+/* Turngate-specific pieces layered on top of the shared exhibit chrome in
+   DesignSystemShowcase.module.css (frame, panel, kicker, title, sub, swatches,
+   type rows). Tokens inherit from .panel's --st-* custom properties, overridden
+   below for Turngate's blue, light-theme system.
+
+   Component styling (buttons, tags, chips, inputs, table) is matched to the real
+   Figma library: exact tokens (primary #1C49EA, radius 4, Roboto SemiBold 14 /
+   letter-spacing 1 for buttons, soft 100-level tag fills with 600-level text,
+   outline boolean chips) rather than the shared chrome's generic components. */
+
+.panel {
+  --st-ink: #222e46;
+  --st-muted: #5b6472;
+  --st-divider: #e1e2e8;
+  --st-focus: #1c49ea;
+  --st-error: #dc3602;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+
+  /* Turngate scalars */
+  --tg-blue: #1c49ea;
+  --tg-blue-hover: #081385;
+  --tg-wash: #e8edfd;
+  --tg-border: #838a97;
+  --tg-inactive: #7786a5;
+  --tg-bg: #f3f2f2;
+  --tg-radius: 4px;
+}
+
+.title,
+.sub {
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+}
+
+/* ---- Palette (4-up) ---- */
+.paletteGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.paletteGrid.cols3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.groupGap {
+  margin-top: var(--space-4);
+}
+
+/* Scale token (e.g. "Blue 500") under the colour name, inside the swatch. */
+.swToken {
+  margin-top: 2px;
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.01em;
+  opacity: 0.72;
+}
+
+/* ---- Heatmap dot scale ---- */
+.scaleNote {
+  margin: 0 0 var(--space-3);
+  max-width: 60ch;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--st-muted);
+}
+
+.heatScale {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: #fafbfc;
+  border: 1px solid var(--st-divider);
+  border-radius: 10px;
+}
+
+.heatStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.heatDot {
+  border-radius: 50%;
+  flex: none;
+  /* Real Heat Cells sit on white and multiply, the system's own treatment. */
+  mix-blend-mode: multiply;
+}
+
+.heatMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.heatLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--st-ink);
+}
+
+.heatHex {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: var(--st-muted);
+}
+
+/* ---- Type scale in Roboto ---- */
+/* Roboto Flex carries Display, H1, H3; Roboto carries H2, body, caption. */
+.h0,
+.h1,
+.h3 {
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+}
+
+.h2,
+.tbody,
+.tcap {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+}
+
+.h0 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.h3 {
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+.tbody {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--st-muted);
+}
+.tcap {
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--st-muted);
+}
+
+/* ---- Icons ---- */
+.icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+
+/* ---- Buttons (real tokens: #1C49EA, radius 4, Roboto SemiBold 14 / ls 1) ---- */
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--tg-radius);
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btnPrimary {
+  background: var(--tg-blue);
+  color: #fff;
+}
+
+.btnSecondary {
+  background: #fff;
+  color: var(--tg-blue);
+  box-shadow: inset 0 0 0 1px var(--tg-blue);
+}
+
+.btnText {
+  color: var(--tg-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* Split button: single blue field, a hairline divider, then the caret. */
+.split {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--tg-radius);
+  overflow: hidden;
+  background: var(--tg-blue);
+}
+
+.splitMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.splitCaret {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  color: #fff;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Status dropdown trigger: bordered white field with a leading icon + caret. */
+.statusTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--tg-radius);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--tg-border);
+  color: var(--st-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.statusTrigger .caretGap {
+  margin-left: 2px;
+  color: var(--st-muted);
+}
+
+/* ---- Tags: soft 100-level fill, 600-level text, Roboto 12, no icons ---- */
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--tg-radius);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ---- Boolean chips: outline pill, with/not op + divider + filled remove ---- */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.qchip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.qchipOp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  align-self: stretch;
+  box-shadow: inset -1px 0 0 currentColor;
+}
+
+.qchipLabel {
+  padding: 0 8px;
+}
+
+.qchipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.qchipRemove svg {
+  color: #fff;
+}
+
+/* ---- Form inputs ---- */
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--st-ink);
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--tg-border);
+  border-radius: 5px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--st-ink);
+  background: #fff;
+}
+
+.inputPlaceholder {
+  color: var(--tg-inactive);
+}
+
+.inputSearchIcon {
+  color: var(--tg-inactive);
+}
+
+.inputFocus {
+  border-color: var(--tg-blue);
+  box-shadow: 0 0 0 1px var(--tg-blue);
+}
+
+.inputError {
+  border-color: var(--st-error);
+  color: var(--st-error);
+}
+
+.inputError .inputSearchIcon {
+  color: var(--st-error);
+}
+
+.errMsg {
+  margin-top: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--st-error);
+}
+
+/* ---- Investigation table ---- */
+.tableWrap {
+  border: 1px solid var(--st-divider);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 8px 14px;
+  background: var(--tg-bg);
+  border-bottom: 1px solid var(--st-divider);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--st-ink);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--st-divider);
+  color: var(--st-ink);
+  vertical-align: middle;
+  line-height: 1.3;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: #f8f9fc;
+}
+
+.cellActor {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cellTime {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--st-muted);
+  white-space: nowrap;
+}
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px var(--tg-border);
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ---- Live heat map ---- */
+.heatmap {
+  border: 1px solid var(--st-divider);
+  border-radius: 10px;
+  padding: var(--space-4);
+  background: #fff;
+  overflow-x: auto;
+}
+
+.heatGrid {
+  display: grid;
+  gap: 7px 6px;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.heatRowLabel {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--st-ink);
+  white-space: nowrap;
+  padding-right: var(--space-3);
+}
+
+.heatCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heatCellDot {
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+
+.heatCaption {
+  margin-top: var(--space-3);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--st-muted);
+}
+
+@media (max-width: 760px) {
+  .paletteGrid,
+  .paletteGrid.cols3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+  .heatScale {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+  .heatStep {
+    flex: 0 0 26%;
+  }
+}
