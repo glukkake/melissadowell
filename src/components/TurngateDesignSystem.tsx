@@ -197,45 +197,6 @@ const SOURCE_TAGS: Tag[] = [
   SRC_BOX,
 ];
 
-type Row = {
-  actor: string;
-  source: Tag;
-  action: string;
-  severity: Tag;
-  time: string;
-};
-
-const ROWS: Row[] = [
-  {
-    actor: "svc-ci-runner",
-    source: SRC_AWS,
-    action: "AssumeRole · prod",
-    severity: SEVERITY[4],
-    time: "14:02:05",
-  },
-  {
-    actor: "a.okafor",
-    source: SRC_OKTA,
-    action: "MFA reset",
-    severity: SEVERITY[3],
-    time: "13:58:41",
-  },
-  {
-    actor: "j.chen",
-    source: SRC_GITHUB,
-    action: "Repo made public",
-    severity: SEVERITY[2],
-    time: "13:51:12",
-  },
-  {
-    actor: "m.realname",
-    source: SRC_GOOGLE,
-    action: "Drive shared externally",
-    severity: SEVERITY[1],
-    time: "13:47:30",
-  },
-];
-
 const HEAT_ACTORS = [
   "svc-ci-runner",
   "a.okafor",
@@ -424,55 +385,6 @@ export function TurngateDesignSystem() {
               </span>
               <span className={t.errMsg}>Enter a complete IPv4 address.</span>
             </div>
-          </div>
-        </div>
-
-        <div className={styles.compBlock}>
-          <p className={styles.compLabel}>Investigation table</p>
-          <div className={t.tableWrap}>
-            <table className={t.table}>
-              <thead>
-                <tr>
-                  <th aria-label="Select" />
-                  <th>Actor</th>
-                  <th>Data source</th>
-                  <th>Action</th>
-                  <th>Severity</th>
-                  <th>Time (UTC)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((r) => (
-                  <tr key={r.actor}>
-                    <td>
-                      <span className={t.checkbox} aria-hidden="true" />
-                    </td>
-                    <td className={t.cellActor}>{r.actor}</td>
-                    <td>
-                      <span
-                        className={t.tag}
-                        style={{ background: r.source.bg, color: r.source.fg }}
-                      >
-                        {r.source.label}
-                      </span>
-                    </td>
-                    <td>{r.action}</td>
-                    <td>
-                      <span
-                        className={t.tag}
-                        style={{
-                          background: r.severity.bg,
-                          color: r.severity.fg,
-                        }}
-                      >
-                        {r.severity.label}
-                      </span>
-                    </td>
-                    <td className={t.cellTime}>{r.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
 

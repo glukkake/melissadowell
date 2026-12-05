@@ -41,6 +41,16 @@ Three years covers a lot of ground. A few highlights:
   <figcaption>The heat map in action: narrowing an investigation to a single actor and data source.</figcaption>
 </figure>
 
+## Four tables from one component
+
+Tables were everywhere in the product, so at first they were all one component: Material React Table, configured per screen. It was the fast way to ship, and for a while it held. But we were asking one component to be a dashboard widget, a thousand-row investigation grid, an editable settings panel, and a plain list, and those jobs pull in opposite directions. A dense grid wants pagination, column pinning, and show/hide controls; a six-row widget wants none of that and should never scroll. Bolting every option onto a single component made all of them worse.
+
+So I split tables into four purpose-built types, each with its own rules for density, controls, and styling. One visual language, four different jobs:
+
+<!--tables-->
+
+Writing the rules down settled arguments before they started. Every table had a type, and the type decided how it behaved, from row height to which header menus it was even allowed to show.
+
 ## Expanding into AI-agent observability
 
 In Turngate's last year, I led the product's expansion into AI-agent observability. The goal: let users see what autonomous agents were actually doing, from session duration, token use, and cost to the full prompt and tool-call history, with protections that hid sensitive data from roles that didn't need that access. It's the same problem as the audit-log work, making opaque activity legible, but with robot actors sitting alongside the human ones.

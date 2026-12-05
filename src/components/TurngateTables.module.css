@@ -1,0 +1,341 @@
+/* Visual comparison of Turngate's four table types. The cards are light-theme
+   islands (Turngate's system is light by design), so colours are set explicitly
+   rather than inherited from the page theme. Real tokens: Neutral 200 (#F3F2F2)
+   headers and zebra, Slate 900 (#222E46) text, Iris/Blue links, Blue wash
+   (#E8EDFD) hover, Orange 100 (#FFE6CF) pinned rows. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  margin: var(--space-5, 2rem) 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  background: #ffffff;
+  border: 1px solid #e4e5ea;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(34, 46, 70, 0.04), 0 8px 24px rgba(34, 46, 70, 0.05);
+  color: #222e46;
+}
+
+.sample {
+  min-width: 0;
+}
+
+/* ---- Spec side ---- */
+.spec {
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #222e46;
+}
+
+.num {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1c49ea;
+}
+
+.purpose {
+  margin: 0 0 12px;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #5b6472;
+}
+
+.rules {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rules li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #222e46;
+}
+
+.rules li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1c49ea;
+}
+
+.used {
+  margin: 0;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: #5b6472;
+}
+
+.usedLabel {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #838a97;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  margin-right: 6px;
+}
+
+/* ---- Shared mini-table chrome ---- */
+.frameSm {
+  border: 1px solid #e4e5ea;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.scrollX {
+  overflow-x: auto;
+}
+
+.mt {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  color: #222e46;
+}
+
+.mt thead th {
+  text-align: left;
+  background: #f3f2f2;
+  color: #222e46;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mt td {
+  color: #222e46;
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  color: #5b6472;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---- 01 Widget: small header, 32px zebra rows, no outer border ---- */
+.mtWidget thead th {
+  height: 24px;
+  padding: 0 12px;
+  font-size: 0.625rem;
+}
+.mtWidget td {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.75rem;
+}
+.mtWidget tbody tr:nth-child(even) {
+  background: #f3f2f2;
+}
+
+/* ---- 02 Data: control bar, 30px header, zebra bottom-border, pinned row ---- */
+.controlBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  background: #fafbfc;
+  border-bottom: 1px solid #e4e5ea;
+}
+.search {
+  flex: 1;
+  max-width: 150px;
+  padding: 4px 9px;
+  border: 1px solid #cfd3db;
+  border-radius: 5px;
+  background: #fff;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: #838a97;
+}
+.ctrlChips {
+  display: flex;
+  gap: 6px;
+}
+.ctrlChip {
+  padding: 3px 7px;
+  border: 1px solid #e4e5ea;
+  border-radius: 4px;
+  font-size: 0.64rem;
+  color: #5b6472;
+  white-space: nowrap;
+}
+.mtData {
+  min-width: 460px;
+  font-size: 0.72rem;
+}
+.mtData thead th {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 0.625rem;
+  border-bottom: 1px solid #e4e5ea;
+}
+.mtData td {
+  height: 34px;
+  padding: 0 12px;
+}
+.mtData tbody tr {
+  border-bottom: 1px solid #eceef2;
+}
+.mtData tbody tr:last-child {
+  border-bottom: 0;
+}
+.pinned {
+  background: #ffe6cf;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 7px 12px;
+  border-top: 1px solid #e4e5ea;
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: #5b6472;
+}
+.pageOn {
+  color: #1c49ea;
+  font-weight: 700;
+}
+.pagerGhost {
+  color: #b4b9c3;
+}
+
+/* ---- 03 Interactive: large 40px header, fixed 56px rows, toggles ---- */
+.mtInteractive thead th {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 0.625rem;
+  border-bottom: 1px solid #e4e5ea;
+}
+.mtInteractive td {
+  height: 56px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #eceef2;
+}
+.mtInteractive tbody tr:last-child td {
+  border-bottom: 0;
+}
+.actionCell {
+  text-align: right;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #c3c7d0;
+  transition: none;
+}
+.toggleOn {
+  background: #1c49ea;
+  justify-content: flex-end;
+}
+.knob {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.kebab {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+.kebab span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #838a97;
+}
+
+/* ---- 04 List: link-styled rows, bottom borders, hover ---- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #eceef2;
+}
+.listRow:last-child {
+  border-bottom: 0;
+}
+.listRow:hover {
+  background: #e8edfd;
+}
+.listLabel {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1c49ea;
+}
+.listMeta {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: #838a97;
+  white-space: nowrap;
+}
+
+/* ---- Responsive: stack sample over spec ---- */
+@media (max-width: 720px) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}

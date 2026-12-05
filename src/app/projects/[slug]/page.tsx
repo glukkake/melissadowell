@@ -6,6 +6,8 @@ import { Highlights, type Highlight } from "@/components/Highlights";
 import { DesignSystemShowcase } from "@/components/DesignSystemShowcase";
 import { ArmadilloDesignSystem } from "@/components/ArmadilloDesignSystem";
 import { TurngateDesignSystem } from "@/components/TurngateDesignSystem";
+import { TurngateTables } from "@/components/TurngateTables";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { allProjects, projects } from "@/lib/projects";
@@ -59,14 +61,11 @@ export default async function ProjectPage({ params }: Params) {
       typeof (h as { title?: unknown }).title === "string" &&
       typeof (h as { body?: unknown }).body === "string"
   );
-  // A case study can drop the design-system exhibit mid-body by placing a
-  // <!--design-system--> marker in its Markdown; we split the rendered HTML
-  // on it and render the component between the two halves.
-  // A case study can embed a live design-system exhibit at a <!--design-system-->
-  // marker in its Markdown; the `designSystem` frontmatter value picks which one.
-  const DS_MARKER = "<!--design-system-->";
-  const dsParts =
-    doc && doc.html.includes(DS_MARKER) ? doc.html.split(DS_MARKER) : null;
+  // A case study can embed live React components mid-body by placing HTML-comment
+  // markers in its Markdown. <!--design-system--> drops in the design-system
+  // exhibit (the `designSystem` frontmatter value picks which one); <!--tables-->
+  // drops in Turngate's four-table comparison. We split the rendered HTML on any
+  // known marker and interleave the components between the prose segments.
   const dsName =
     typeof doc?.data.designSystem === "string" ? doc.data.designSystem : null;
   const Exhibit =
@@ -75,6 +74,15 @@ export default async function ProjectPage({ params }: Params) {
       : dsName === "turngate"
         ? TurngateDesignSystem
         : DesignSystemShowcase;
+  const EMBEDS: Record<string, React.ReactNode> = {
+    "design-system": <Exhibit />,
+    tables: dsName === "turngate" ? <TurngateTables /> : null,
+  };
+  // split() with a capturing group keeps the marker keys, so segments alternate
+  // prose / key / prose / key / prose …
+  const segments = doc
+    ? doc.html.split(/<!--(design-system|tables)-->/)
+    : [];
   // Opt a case study into a full-width body (text + images fill the article
   // width, matching the header and exhibit) instead of the reading column.
   const fullWidth = doc?.data.fullWidth === true;
@@ -151,11 +159,15 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {doc ? (
-        dsParts ? (
+        segments.length > 1 ? (
           <>
-            <Prose html={dsParts[0]} />
-            <Exhibit />
-            <Prose html={dsParts.slice(1).join(DS_MARKER)} />
+            {segments.map((seg, i) =>
+              i % 2 === 0 ? (
+                <Prose key={i} html={seg} />
+              ) : (
+                <Fragment key={i}>{EMBEDS[seg] ?? null}</Fragment>
+              )
+            )}
           </>
         ) : (
           <Prose html={doc.html} />
