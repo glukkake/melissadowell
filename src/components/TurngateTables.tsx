@@ -52,6 +52,8 @@ const ICON = {
     "M535.6 85.7C513.7 63.8 478.3 63.8 456.4 85.7L432 110.1L529.9 208L554.3 183.6C576.2 161.7 576.2 126.3 554.3 104.4L535.6 85.7zM236.4 305.7C230.3 311.8 225.6 319.3 222.9 327.6L193.3 416.4C190.4 425 192.7 434.5 199.1 441C205.5 447.5 215 449.7 223.7 446.8L312.5 417.2C320.7 414.5 328.2 409.8 334.4 403.7L496 241.9L398.1 144L236.4 305.7zM160 128C107 128 64 171 64 224L64 480C64 533 107 576 160 576L416 576C469 576 512 533 512 480L512 384C512 366.3 497.7 352 480 352C462.3 352 448 366.3 448 384L448 480C448 497.7 433.7 512 416 512L160 512C142.3 512 128 497.7 128 480L128 224C128 206.3 142.3 192 160 192L256 192C273.7 192 288 177.7 288 160C288 142.3 273.7 128 256 128L160 128z",
   copy:
     "M288 64C252.7 64 224 92.7 224 128L224 384C224 419.3 252.7 448 288 448L480 448C515.3 448 544 419.3 544 384L544 183.4C544 166 536.9 149.3 524.3 137.2L466.6 81.8C454.7 70.4 438.8 64 422.3 64L288 64zM160 192C124.7 192 96 220.7 96 256L96 512C96 547.3 124.7 576 160 576L352 576C387.3 576 416 547.3 416 512L416 496L352 496L352 512L160 512L160 256L176 256L176 192L160 192z",
+  clipboard:
+    "M448 96L439.4 96C428.4 76.9 407.7 64 384 64L256 64C232.3 64 211.6 76.9 200.6 96L192 96C156.7 96 128 124.7 128 160L128 512C128 547.3 156.7 576 192 576L448 576C483.3 576 512 547.3 512 512L512 160C512 124.7 483.3 96 448 96zM264 176C250.7 176 240 165.3 240 152C240 138.7 250.7 128 264 128L376 128C389.3 128 400 138.7 400 152C400 165.3 389.3 176 376 176L264 176z",
 } as const;
 
 function Icon({
@@ -73,6 +75,53 @@ function Icon({
       focusable="false"
     >
       <path fill="currentColor" d={d} />
+    </svg>
+  );
+}
+
+/* Controller line-icons, exact SVGs exported from the real Table Menu
+   (Search / Filter / Rows), each at its native viewBox. #222E46 fill. */
+function CtrlSearch() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M9.11762 1.42557C13.1427 1.42574 16.3959 4.71373 16.3959 8.75662C16.3958 10.2342 15.9584 11.6094 15.2104 12.7615L18.4936 16.0447C19.07 16.6214 19.0702 17.557 18.4936 18.1336C17.917 18.7098 16.9823 18.7098 16.4057 18.1336L13.1381 14.866C11.9867 15.6363 10.6053 16.0866 9.11762 16.0867C5.09253 16.0867 1.83955 12.7994 1.8393 8.75662C1.83935 4.71363 5.09241 1.42557 9.11762 1.42557ZM9.11762 2.90213C5.91903 2.90213 3.31592 5.51806 3.31586 8.75662C3.31611 11.995 5.91915 14.6101 9.11762 14.6101C12.3159 14.61 14.9191 11.9949 14.9194 8.75662C14.9193 5.51816 12.3161 2.9023 9.11762 2.90213Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+function CtrlFilter() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M11.2975 13.297C10.6569 14.1778 9.34352 14.1778 8.70291 13.297L1.81749 3.82951C1.43194 3.29937 1.81063 2.55569 2.46615 2.55569L17.5343 2.55569C18.1898 2.55569 18.5685 3.29937 18.183 3.82951L11.2975 13.297Z"
+        fill="currentColor"
+      />
+      <path
+        d="M12.2775 10.449C12.2775 10.282 12.1422 10.1467 11.9752 10.1467H8.02527C7.8583 10.1467 7.72294 10.282 7.72294 10.449V16.6942C7.72294 16.8145 7.79425 16.9233 7.90453 16.9714L11.8544 18.692C12.0541 18.779 12.2775 18.6326 12.2775 18.4148V10.449Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+function CtrlRows() {
+  return (
+    <svg width={24} height={20} viewBox="0 0 24 20" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M21.6537 8.26087C21.8449 8.26087 22 8.38492 22 8.53793V11.4621C22 11.6151 21.8449 11.7391 21.6537 11.7391H2.34633C2.15506 11.7391 2 11.6151 2 11.4621L2 8.53793C2 8.38492 2.15506 8.26087 2.34633 8.26087L21.6537 8.26087Z"
+        fill="currentColor"
+      />
+      <path
+        d="M21.6537 2C21.8449 2 22 2.12405 22 2.27707V5.2012C22 5.35421 21.8449 5.47826 21.6537 5.47826L2.34633 5.47826C2.15506 5.47826 2 5.35421 2 5.2012L2 2.27707C2 2.12405 2.15506 2 2.34633 2L21.6537 2Z"
+        fill="currentColor"
+      />
+      <path
+        d="M21.6537 14.5217C21.8449 14.5217 22 14.6458 22 14.7988V17.7229C22 17.876 21.8449 18 21.6537 18L2.34633 18C2.15506 18 2 17.876 2 17.7229L2 14.7988C2 14.6458 2.15506 14.5217 2.34633 14.5217L21.6537 14.5217Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
@@ -151,35 +200,26 @@ function WidgetMini() {
 
 /* ---- 02 Data: real controller + interactive density, flag location,
    first action column, event-type hover hints ---- */
-const DENSITIES = ["compact", "comfortable", "spacious"] as const;
+// Real density ladder: Small 24px/10px · Medium 32px/12px (default) · Large 56px/14px
+const DENSITIES = ["small", "medium", "large"] as const;
 type Density = (typeof DENSITIES)[number];
-const DENSITY_LABEL: Record<Density, string> = {
-  compact: "Compact",
-  comfortable: "Default",
-  spacious: "Spacious",
-};
 
 function CtrlItem({
-  d,
+  icon,
   label,
-  trailing,
   as = "span",
   onClick,
   title,
 }: {
-  d: string;
+  icon: React.ReactNode;
   label: string;
-  trailing?: string;
   as?: "span" | "button";
   onClick?: () => void;
   title?: string;
 }) {
   const inner = (
     <>
-      <span className={s.ctrlIcon}>
-        <Icon d={d} size={15} />
-        {trailing && <Icon d={trailing} size={11} className={s.ctrlCaret} />}
-      </span>
+      <span className={s.ctrlIcon}>{icon}</span>
       <span className={s.ctrlLabel}>{label}</span>
     </>
   );
@@ -194,7 +234,7 @@ function CtrlItem({
 }
 
 function DataMini() {
-  const [density, setDensity] = useState<Density>("comfortable");
+  const [density, setDensity] = useState<Density>("medium");
   const cycle = () =>
     setDensity((d) => DENSITIES[(DENSITIES.indexOf(d) + 1) % DENSITIES.length]);
 
@@ -242,18 +282,34 @@ function DataMini() {
     <div>
       <div className={s.controllerWrap}>
         <div className={s.controller}>
-          <CtrlItem d={ICON.search} label="Search" />
-          <CtrlItem d={ICON.filter} label="Filters" />
-          <CtrlItem d={ICON.sliders} label="Adjust view" trailing={ICON.caretUp} />
+          <CtrlItem icon={<CtrlSearch />} label="Search" />
+          <CtrlItem icon={<CtrlFilter />} label="Filters" />
           <CtrlItem
-            d={ICON.rows}
-            label={`Row Height · ${DENSITY_LABEL[density]}`}
+            icon={
+              <span className={s.ctrlStack}>
+                <Icon d={ICON.sliders} size={16} />
+                <Icon d={ICON.caretUp} size={13} className={s.ctrlCaret} />
+              </span>
+            }
+            label="Adjust view"
+          />
+          <CtrlItem
+            icon={<CtrlRows />}
+            label="Row Height"
             as="button"
             onClick={cycle}
-            title="Cycle row density"
+            title="Cycle row density (small / medium / large)"
           />
-          <CtrlItem d={ICON.download} label="Download" trailing={ICON.caretDown} />
-          <CtrlItem d={ICON.rotateLeft} label="Reset Layout" />
+          <CtrlItem
+            icon={
+              <span className={s.ctrlStack}>
+                <Icon d={ICON.download} size={16} />
+                <Icon d={ICON.caretDown} size={13} className={s.ctrlCaret} />
+              </span>
+            }
+            label="Download"
+          />
+          <CtrlItem icon={<Icon d={ICON.rotateLeft} size={16} />} label="Reset Layout" />
         </div>
       </div>
 
@@ -261,7 +317,7 @@ function DataMini() {
         <table className={`${s.mt} ${s.mtData} ${s[density]}`}>
           <thead>
             <tr>
-              <th className={s.actionsHead} aria-label="Row actions" />
+              <th className={s.actionsHead}>Logs</th>
               <th>Actor</th>
               <th>Source</th>
               <th>Event type</th>
@@ -273,8 +329,8 @@ function DataMini() {
             {rows.map((r) => (
               <tr key={r.actor} className={r.pinned ? s.pinned : undefined}>
                 <td className={s.rowActions}>
-                  <Icon d={ICON.eye} size={13} className={s.rowActionIcon} />
-                  <Icon d={ICON.edit} size={13} className={s.rowActionIcon} />
+                  <Icon d={ICON.eye} size={14} className={s.rowActionIcon} />
+                  <Icon d={ICON.clipboard} size={14} className={s.rowActionIcon} />
                 </td>
                 <td className={s.strong}>{r.actor}</td>
                 <td>{r.source}</td>
@@ -358,7 +414,7 @@ function InteractiveMini() {
     },
   ];
   return (
-    <div className={s.frameSm}>
+    <div className={`${s.frameSm} ${s.scrollX}`}>
       <table className={`${s.mt} ${s.mtInteractive}`}>
         <thead>
           <tr>
@@ -404,7 +460,10 @@ function InteractiveMini() {
                     <Icon d={ICON.kebab} size={16} />
                   </button>
                   {open === i && (
-                    <div className={s.menu} role="menu">
+                    <div
+                      className={`${s.menu}${i === rows.length - 1 ? ` ${s.menuUp}` : ""}`}
+                      role="menu"
+                    >
                       <button type="button" className={s.menuItem} role="menuitem" onClick={() => setOpen(null)}>
                         <Icon d={ICON.edit} size={13} />
                         Edit
