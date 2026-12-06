@@ -292,7 +292,6 @@ function DataMini() {
       sevLabel: "Critical",
       flag: "🇺🇸",
       loc: "Virginia",
-      pinned: true,
     },
     {
       actor: "John Adams",
@@ -372,7 +371,7 @@ function DataMini() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.actor} className={r.pinned ? s.pinned : undefined}>
+              <tr key={r.actor}>
                 <td className={s.rowActions}>
                   <Icon d={ICON.eye} size={14} className={s.rowActionIcon} />
                   <Icon d={ICON.clipboard} size={14} className={s.rowActionIcon} />
@@ -599,7 +598,7 @@ const TYPES: TableType[] = [
     rules: [
       "User-adjustable row density",
       "Always-on controller, pagination with an overflow warning",
-      "Zebra striping; pinned rows flagged in orange",
+      "Zebra striping on alternating rows",
     ],
     used: "The heat map",
     Mini: DataMini,

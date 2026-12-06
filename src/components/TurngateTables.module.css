@@ -2,7 +2,7 @@
    islands (Turngate's system is light by design), so colours are set explicitly
    rather than inherited from the page theme. Real tokens: Neutral 200 (#F3F2F2)
    headers and zebra, Slate 900 (#222E46) text, Iris/Blue links, Blue wash
-   (#E8EDFD) hover, Orange 100 (#FFE6CF) pinned rows. */
+   (#E8EDFD) hover. */
 
 .wrap {
   display: flex;
@@ -193,7 +193,7 @@
   background: #f3f2f2;
 }
 
-/* ---- 02 Data: real controller pill, density toggle, pinned row ---- */
+/* ---- 02 Data: real controller pill, density toggle ---- */
 /* Controller: #F3F2F2 pill, items right-aligned, 12px gap to the table.
    Each item is an icon over an underlined 10px Roboto label. */
 .controllerWrap {
@@ -263,7 +263,7 @@ button.ctrlItem:hover .ctrlIcon {
 }
 
 /* Real spec: header 24px / 10px / 600; cells 12px / 400; zebra #F3F2F2;
-   no outer border; Blue(100) #D2DBFB highlight; pinned row Orange(100). */
+   no outer border; Blue(100) #D2DBFB hover highlight. */
 .mtData {
   min-width: 470px;
 }
@@ -295,10 +295,6 @@ button.ctrlItem:hover .ctrlIcon {
 }
 .mtData tbody tr:hover {
   background: #d2dbfb;
-}
-.pinned,
-.mtData tbody tr.pinned:nth-child(even) {
-  background: #ffe6cf;
 }
 
 /* First action column: faint view/edit icons */
