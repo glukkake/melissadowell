@@ -240,7 +240,7 @@ function DataMini() {
 
   const rows = [
     {
-      actor: "svc-ci-runner",
+      actor: "George Washington",
       source: "AWS",
       event: "sts.assume_role",
       sev: "critical" as const,
@@ -250,7 +250,7 @@ function DataMini() {
       pinned: true,
     },
     {
-      actor: "a.okafor",
+      actor: "John Adams",
       source: "Okta",
       event: "user.mfa.factor.reset",
       sev: "high" as const,
@@ -259,7 +259,7 @@ function DataMini() {
       loc: "Frankfurt",
     },
     {
-      actor: "j.chen",
+      actor: "Thomas Jefferson",
       source: "GitHub",
       event: "repo.change_visibility",
       sev: "med" as const,
@@ -268,7 +268,7 @@ function DataMini() {
       loc: "Singapore",
     },
     {
-      actor: "m.realname",
+      actor: "James Madison",
       source: "Google Workspace",
       event: "drive.access.external_share",
       sev: "low" as const,
