@@ -233,6 +233,12 @@ button.ctrlItem {
   height: 20px;
   color: #222e46;
 }
+/* Force every primary control glyph to one height so none looks smaller
+   (the caret paired with Adjust view / Download is left at its own size). */
+.ctrlIcon svg:not(.ctrlCaret) {
+  height: 20px;
+  width: auto;
+}
 /* FA glyph + caret pair (Adjust view / Download) */
 .ctrlStack {
   display: inline-flex;
@@ -242,7 +248,7 @@ button.ctrlItem {
 .ctrlCaret {
   color: #222e46;
 }
-/* Label: Roboto Regular 10 / lineHeight 13 / letter-spacing 0.5, underlined */
+/* Label: Roboto Regular 10 / lineHeight 13 / letter-spacing 0.5 */
 .ctrlLabel {
   font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: 10px;
@@ -250,8 +256,6 @@ button.ctrlItem {
   line-height: 13px;
   letter-spacing: 0.5px;
   color: #222e46;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 button.ctrlItem:hover .ctrlLabel,
 button.ctrlItem:hover .ctrlIcon {
@@ -317,6 +321,27 @@ button.ctrlItem:hover .ctrlIcon {
 }
 .rowActionIcon {
   color: #222e46;
+}
+
+/* Source cell: brand mark + name on one line, every mark the same height */
+.srcCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.srcIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex: none;
+}
+.srcIcon svg {
+  display: block;
+  height: 14px;
+  width: auto;
+  max-width: 18px;
 }
 
 /* Event-type cell: +/-/i interaction hints appear on row hover */
