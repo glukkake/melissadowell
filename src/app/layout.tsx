@@ -4,6 +4,9 @@ import {
   Geist_Mono,
   Outfit,
   Lato,
+  Roboto,
+  Roboto_Flex,
+  Roboto_Mono,
   Bricolage_Grotesque,
   Playfair_Display,
   Instrument_Serif,
@@ -39,6 +42,29 @@ const outfit = Outfit({
 const lato = Lato({
   variable: "--font-lato",
   weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Turngate's real typefaces, used only inside the Turngate design-system
+// exhibit: Roboto Flex for display/headings (its variable axis covers the Black
+// display weight), Roboto for body/UI, Roboto Mono for code. next/font
+// self-hosts each at build time, so visitors never hit a third-party font host.
+const robotoFlex = Roboto_Flex({
+  variable: "--font-roboto-flex",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -98,7 +124,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${lato.variable} ${bricolage.variable} ${playfair.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${lato.variable} ${robotoFlex.variable} ${roboto.variable} ${robotoMono.variable} ${bricolage.variable} ${playfair.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body>

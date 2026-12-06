@@ -1,0 +1,573 @@
+/* Visual comparison of Turngate's four table types. The cards are light-theme
+   islands (Turngate's system is light by design), so colours are set explicitly
+   rather than inherited from the page theme. Real tokens: Neutral 200 (#F3F2F2)
+   headers and zebra, Slate 900 (#222E46) text, Iris/Blue links, Blue wash
+   (#E8EDFD) hover. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  margin: var(--space-5, 2rem) 0;
+}
+
+/* Full-width stacked card: the table fills the card, its caption sits below. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  background: #ffffff;
+  border: 1px solid #e4e5ea;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(34, 46, 70, 0.04), 0 8px 24px rgba(34, 46, 70, 0.05);
+  color: #222e46;
+}
+
+.sample {
+  min-width: 0;
+}
+
+/* ---- Caption under the table: lead text left, rules right ---- */
+.spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-top: 1px solid #eceef2;
+}
+.specLead {
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #222e46;
+}
+
+.num {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1c49ea;
+}
+
+.purpose {
+  margin: 0 0 12px;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #5b6472;
+}
+
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rules li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #222e46;
+}
+
+.rules li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1c49ea;
+}
+
+.used {
+  margin: 12px 0 0;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: #5b6472;
+}
+
+.usedLabel {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #838a97;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  margin-right: 6px;
+}
+
+/* ---- Shared mini-table chrome ---- */
+.frameSm {
+  border: 1px solid #e4e5ea;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.scrollX {
+  overflow-x: auto;
+}
+
+.mt {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  color: #222e46;
+}
+
+.mt thead th {
+  text-align: left;
+  background: #f3f2f2;
+  color: #222e46;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mt td {
+  color: #222e46;
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  color: #5b6472;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Two-line stacked cell (widget date, detection name/desc) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.stackTop {
+  font-weight: 500;
+}
+.stackSub {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.86em;
+  color: #838a97;
+}
+
+/* ---- 01 Widget: small header, 32px zebra rows, no outer border ---- */
+.mtWidget thead th {
+  height: 24px;
+  padding: 0 12px;
+  font-size: 0.625rem;
+}
+.mtWidget td {
+  height: 32px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+}
+.mtWidget tbody tr:nth-child(even) {
+  background: #f3f2f2;
+}
+
+/* ---- 02 Data: real controller pill, density toggle ---- */
+/* Controller: #F3F2F2 pill, items right-aligned, 12px gap to the table.
+   Each item is an icon over an underlined 10px Roboto label. */
+.controllerWrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+/* Exact Table Menu: #F3F2F2 pill, gap 8px, px 24 / py 4, radius 60px */
+.controller {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 24px;
+  background: #f3f2f2;
+  border-radius: 60px;
+}
+.ctrlItem {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  background: none;
+  border: 0;
+  color: #222e46;
+  white-space: nowrap;
+}
+button.ctrlItem {
+  cursor: pointer;
+}
+.ctrlIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  color: #222e46;
+}
+/* Force every primary control glyph to one height so none looks smaller
+   (the caret paired with Adjust view / Download is left at its own size). */
+.ctrlIcon svg:not(.ctrlCaret) {
+  height: 20px;
+  width: auto;
+}
+/* FA glyph + caret pair (Adjust view / Download) */
+.ctrlStack {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.ctrlCaret {
+  color: #222e46;
+}
+/* Label: Roboto Regular 10 / lineHeight 13 / letter-spacing 0.5 */
+.ctrlLabel {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 13px;
+  letter-spacing: 0.5px;
+  color: #222e46;
+}
+button.ctrlItem:hover .ctrlLabel,
+button.ctrlItem:hover .ctrlIcon {
+  color: #1c49ea;
+}
+
+/* Real spec: header 24px / 10px / 600; cells 12px / 400; zebra #F3F2F2;
+   no outer border; Blue(100) #D2DBFB hover highlight. */
+.mtData {
+  min-width: 470px;
+}
+.mtData thead th {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.mtData td {
+  padding: 0 8px;
+  font-weight: 400;
+}
+/* Density ladder — row height AND cell text grow together (header stays 10px) */
+.mtData.small td {
+  height: 24px;
+  font-size: 10px;
+}
+.mtData.medium td {
+  height: 32px;
+  font-size: 12px;
+}
+.mtData.large td {
+  height: 56px;
+  font-size: 14px;
+}
+.mtData tbody tr:nth-child(even) {
+  background: #f3f2f2;
+}
+.mtData tbody tr:hover {
+  background: #d2dbfb;
+}
+
+/* First action column: faint view/edit icons */
+.actionsHead {
+  width: 1px;
+}
+/* Logs column: view + copy icons side by side (never stacked). Extra right
+   padding so the copy icon isn't crowding the Actor column. */
+.rowActions,
+.mtData thead th.actionsHead {
+  padding-right: 20px;
+  white-space: nowrap;
+}
+.rowActions .rowActionIcon {
+  display: inline-block;
+  vertical-align: middle;
+}
+.rowActions .rowActionIcon + .rowActionIcon {
+  margin-left: 8px;
+}
+.rowActionIcon {
+  color: #222e46;
+}
+
+/* Source cell: brand mark + name on one line, every mark the same height */
+.srcCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.srcIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex: none;
+}
+.srcIcon svg {
+  display: block;
+  height: 14px;
+  width: auto;
+  max-width: 18px;
+}
+
+/* Event-type cell: +/-/i interaction hints appear on row hover */
+.eventCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Machine event IDs, set in the mono face so they read as the same kind of
+   value the heat map shows. */
+.eventType {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.92em;
+}
+.eventHints {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #7786a5;
+  opacity: 0;
+  transition: opacity 90ms ease-out;
+}
+.mtData tbody tr:hover .eventHints {
+  opacity: 1;
+}
+
+/* Location cell: flag emoji + place */
+.loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.flag {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 7px 12px;
+  border-top: 1px solid #e4e5ea;
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: #5b6472;
+}
+.pageOn {
+  color: #1c49ea;
+  font-weight: 700;
+}
+.pagerGhost {
+  color: #b4b9c3;
+}
+
+/* ---- 03 Interactive: tall rows, two-line detections, tags, toggle, menu ---- */
+.mtInteractive {
+  min-width: 540px;
+}
+.mtInteractive thead th {
+  height: 24px;
+  padding: 0 11px;
+  font-size: 10px;
+  border-bottom: 1px solid #e4e5ea;
+}
+.mtInteractive td {
+  height: 56px;
+  padding: 0 11px;
+  font-size: 12px;
+  border-bottom: 1px solid #eceef2;
+}
+.mtInteractive .tag {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.mtInteractive tbody tr:last-child td {
+  border-bottom: 0;
+}
+.mtInteractive tbody tr:hover {
+  background: #f7f9ff;
+}
+.detName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222e46;
+}
+.detDesc {
+  font-size: 11px;
+  color: #7786a5;
+}
+.actionCell {
+  text-align: right;
+}
+
+.statusCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.statusOn {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #335b2d;
+}
+.statusOff {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7786a5;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #c3c7d0;
+  transition: none;
+  flex: none;
+}
+.toggleOn {
+  background: #1c49ea;
+  justify-content: flex-end;
+}
+.knob {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Interactive kebab → actions menu */
+.kebabWrap {
+  position: relative;
+  display: inline-flex;
+}
+.kebabBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #5b6472;
+  cursor: pointer;
+}
+.kebabBtn:hover,
+.kebabBtn[aria-expanded="true"] {
+  background: #e8edfd;
+  color: #1c49ea;
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  min-width: 128px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e4e5ea;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(34, 46, 70, 0.14);
+}
+.menuUp {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #222e46;
+  text-align: left;
+  cursor: pointer;
+}
+.menuItem svg {
+  color: #7786a5;
+}
+.menuItem:hover {
+  background: #f3f2f2;
+}
+
+/* ---- 04 List: link-styled rows, bottom borders, hover ---- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #eceef2;
+}
+.listRow:last-child {
+  border-bottom: 0;
+}
+.listRow:hover {
+  background: #e8edfd;
+}
+.listLabel {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1c49ea;
+}
+.listMeta {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: #838a97;
+  white-space: nowrap;
+}
+
+/* ---- Responsive: collapse the caption to one column ---- */
+@media (max-width: 720px) {
+  .spec {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,553 @@
+/* The heat map exhibit, as a standalone focal section and a small working
+   prototype. Light-theme by design, so colours are explicit rather than
+   inherited from the page theme. The dots sit on white and multiply, the
+   system's own treatment. */
+
+.wrap {
+  --label-w: 186px;
+  --cell: 24px;
+  position: relative;
+  margin: var(--space-5, 2rem) 0;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  background: #ffffff;
+  border: 1px solid #e4e5ea;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(34, 46, 70, 0.04), 0 8px 24px rgba(34, 46, 70, 0.05);
+  color: #222e46;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+}
+
+/* ---- Scale: dot size and colour climbing together ---- */
+.scale {
+  list-style: none;
+  margin: 0 0 var(--space-4, 1rem);
+  padding: var(--space-4, 1rem) var(--space-3, 0.75rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  background: #fafbfc;
+  border: 1px solid #e1e2e8;
+  border-radius: 10px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dot {
+  border-radius: 50%;
+  flex: none;
+  mix-blend-mode: multiply;
+}
+
+.stepMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.stepLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #222e46;
+}
+
+.stepHex {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: #5b6472;
+}
+
+/* ---- Live grid: actors down, an hourly series across. Fixed column
+   widths so it never stretches: it sits pinned to the left and scrolls
+   horizontally if the viewport is too narrow to hold the full day. ---- */
+.board {
+  position: relative;
+  border: 1px solid #e1e2e8;
+  border-radius: 10px;
+  padding: var(--space-4, 1rem);
+  background: #fff;
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 5px 4px;
+  align-items: center;
+  width: max-content;
+}
+
+/* Row labels: right-aligned so names terminate at the same edge, with
+   ragged (hanging) characters on the left. Pinned left so they stay put
+   while the dot columns scroll. */
+.rowLabel {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  text-align: right;
+  justify-self: stretch;
+  padding-right: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #222e46;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.rowLabelNested {
+  font-weight: 400;
+}
+
+/* Section dividers: a centred label with a rule running out to each side,
+   spanning the full grid width. */
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 9px 0 7px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a93a2;
+}
+
+.section::before,
+.section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e7e9ee;
+}
+
+/* Data-source disclosure toggle (chevron + name), right-aligned. */
+.srcToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  width: 100%;
+  padding: 2px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #1c49ea;
+  cursor: pointer;
+  text-align: right;
+}
+
+.srcToggle:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.srcToggle:focus-visible {
+  outline: 2px solid #1c49ea;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.chev {
+  flex: none;
+  color: #1c49ea;
+  transform: rotate(-90deg);
+  transition: transform 0.16s ease;
+}
+
+.chevOpen {
+  transform: rotate(0deg);
+}
+
+/* Event-type labels nested under a source. */
+.eventLabel {
+  color: #7786a5;
+}
+
+/* Location row: the Logs icons sit to the left so the IP still
+   terminates at the shared right edge. */
+.loc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.flagWrap,
+.badgeWrap {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  cursor: help;
+}
+
+.flag {
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 0.5px rgba(34, 46, 70, 0.25);
+}
+
+.trusted {
+  flex: none;
+  color: #1a8f4b;
+}
+
+.untrusted {
+  flex: none;
+  color: #d97706;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cellDot {
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  transition: outline-color 0.1s ease;
+}
+
+.cell:hover .cellDot {
+  outline: 2px solid rgba(28, 73, 234, 0.4);
+  outline-offset: 1px;
+}
+
+/* ---- Tooltip: the component-library card, rebuilt so the tail can
+   follow the dot and flip above/below. ---- */
+.tip {
+  position: absolute;
+  width: 190px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #d4d7de;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(34, 46, 70, 0.16);
+  transform: translate(-50%, calc(-100% - 11px));
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.tipBelow {
+  transform: translate(-50%, 11px);
+}
+
+/* Tail — a little diamond clipped to a triangle, placed under the dot. */
+.tip::after {
+  content: "";
+  position: absolute;
+  left: var(--tail-x, 50%);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 1px solid #d4d7de;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tip:not(.tipBelow)::after {
+  bottom: -7px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.tipBelow::after {
+  top: -7px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.tipHead {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #222e46;
+}
+
+.tipTime {
+  margin: 2px 0 8px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #7786a5;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipList {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.tipList li {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #222e46;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipContext {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  color: #5b6472;
+}
+
+.tipExpand {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  background: #1c49ea;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.tipExpand:hover {
+  background: #163bbf;
+}
+
+.tipExpand:focus-visible {
+  outline: 2px solid #081385;
+  outline-offset: 2px;
+}
+
+/* ---- Drawer: the individual events behind a dot, overlaid on the card ---- */
+/* The scrim and drawer cover the board region only (top/height set inline
+   from the board's measured geometry), not the scale or the caption. */
+.scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(34, 46, 70, 0.28);
+  border-radius: 10px;
+  z-index: 10;
+  animation: tg-fade 0.14s ease;
+}
+
+.drawer {
+  position: absolute;
+  right: 0;
+  width: min(640px, 94%);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #e1e2e8;
+  border-radius: 0 10px 10px 0;
+  box-shadow: -10px 0 30px rgba(34, 46, 70, 0.18);
+  z-index: 11;
+  overflow: hidden;
+  animation: tg-slide 0.18s ease;
+}
+
+@keyframes tg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tg-slide {
+  from {
+    transform: translateX(16px);
+    opacity: 0.4;
+  }
+}
+
+.drawerHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.drawerHeadText {
+  min-width: 0;
+}
+
+.drawerTitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #222e46;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawerSub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #7786a5;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawerClose {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: #f3f2f2;
+  color: #5b6472;
+  cursor: pointer;
+}
+
+.drawerClose:hover {
+  background: #e7e9ee;
+  color: #222e46;
+}
+
+.drawerClose:focus-visible {
+  outline: 2px solid #1c49ea;
+  outline-offset: 2px;
+}
+
+/* The events table, matched to the data-table mini: #F3F2F2 header at
+   10px/600, 12px/400 cells, zebra even rows, blue hover, a leading Raw
+   Log column of view + copy icons, and a two-line timestamp. */
+.drawerScroll {
+  flex: 1;
+  overflow: auto;
+}
+
+.evTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  color: #222e46;
+}
+
+.evTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f3f2f2;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  height: 24px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.evTable td {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.evTable tbody tr:nth-child(even) {
+  background: #f3f2f2;
+}
+
+.evTable tbody tr:hover {
+  background: #d2dbfb;
+}
+
+.evLogsHead {
+  width: 1px;
+}
+
+.evLogs {
+  white-space: nowrap;
+}
+
+.evLogIcon {
+  display: inline-block;
+  vertical-align: middle;
+  color: #222e46;
+}
+
+.evLogIcon + .evLogIcon {
+  margin-left: 8px;
+}
+
+.evTime {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.evDate {
+  font-weight: 500;
+}
+
+.evClock {
+  font-size: 0.9em;
+  color: #838a97;
+  font-variant-numeric: tabular-nums;
+}
+
+.evType {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: #222e46;
+}
+
+.evId {
+  font-weight: 500;
+}
+
+.evIp {
+  color: #5b6472;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawerEmpty {
+  margin: 0;
+  padding: 24px 18px;
+  font-size: 0.78rem;
+  color: #7786a5;
+  text-align: center;
+}
+
+.caption {
+  margin: var(--space-3, 0.75rem) 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #5b6472;
+}
+
+.caption strong {
+  color: #222e46;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .scale {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .step {
+    flex: 0 0 26%;
+  }
+  .wrap {
+    --label-w: 150px;
+  }
+}
