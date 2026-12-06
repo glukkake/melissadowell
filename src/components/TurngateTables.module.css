@@ -301,8 +301,11 @@ button.ctrlItem:hover .ctrlIcon {
 .actionsHead {
   width: 1px;
 }
-/* Logs column: view + copy icons side by side (never stacked) */
-.rowActions {
+/* Logs column: view + copy icons side by side (never stacked). Extra right
+   padding so the copy icon isn't crowding the Actor column. */
+.rowActions,
+.mtData thead th.actionsHead {
+  padding-right: 20px;
   white-space: nowrap;
 }
 .rowActions .rowActionIcon {
