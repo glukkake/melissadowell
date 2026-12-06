@@ -39,6 +39,10 @@ export default async function ProjectPage({ params }: Params) {
   const doc = await renderMarkdownFile(contentPath("projects", `${slug}.md`));
   const live = typeof doc?.data.live === "string" ? doc.data.live : undefined;
   const repo = typeof doc?.data.repo === "string" ? doc.data.repo : undefined;
+  // A case study can override the repo link's label (default "View the repo"),
+  // e.g. to point at a GitHub profile rather than a single repository.
+  const repoLabel =
+    typeof doc?.data.repoLabel === "string" ? doc.data.repoLabel : "View the repo";
   const status = typeof doc?.data.status === "string" ? doc.data.status : undefined;
   // Optional external-link chips from frontmatter: links: [{ label, url }]
   const links = (Array.isArray(doc?.data.links) ? doc.data.links : []).filter(
@@ -137,7 +141,7 @@ export default async function ProjectPage({ params }: Params) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View the repo ↗
+                {repoLabel} ↗
               </a>
             )}
             {links.map((l) => (

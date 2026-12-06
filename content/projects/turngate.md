@@ -1,5 +1,6 @@
 ---
 repo: "https://github.com/melisdowell"
+repoLabel: "GitHub"
 fullWidth: true
 designSystem: "turngate"
 highlightsTitle: "At a glance"
